@@ -1,0 +1,28 @@
+# LangChain多轮对话系统依赖包
+
+# LangChain核心库
+langchain>=0.2.0
+langchain-community>=0.2.0
+langchain-core>=0.2.0
+langchain-openai>=0.2.0
+
+# 新增：HuggingFace和ChromaDB的独立包
+langchain-huggingface>=0.0.3
+langchain-chroma>=0.1.1
+
+# 向量数据库
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+
+# 网络搜索
+duckduckgo-search>=4.0.0
+ddgs>=9.9.3
+
+# 数据库
+pymysql>=1.1.0
+
+# 其他工具
+requests>=2.31.0
+
+# Web框架
+flask>=3.0.0

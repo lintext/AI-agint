@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>登录</title>
+  <style>
+    body{font-family: 'Microsoft YaHei',sans-serif;background:#f3f4f6;display:flex;align-items:center;justify-content:center;height:100vh}
+    .box{background:#fff;padding:24px;border-radius:10px;box-shadow:0 6px 30px rgba(0,0,0,0.1);width:320px}
+    input{width:100%;padding:10px;border:1px solid #e5e7eb;border-radius:8px;margin-top:8px}
+    button{width:100%;padding:10px;margin-top:12px;background:#3b82f6;color:#fff;border:none;border-radius:8px;cursor:pointer}
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h3 style="margin:0">用户登录</h3>
+    <p style="color:#666;font-size:13px">请输入用户名和密码登录</p>
+    <input id="username" placeholder="用户名" />
+    <input id="password" placeholder="密码" type="password" />
+    <button onclick="doLogin()">登录</button>
+    <p id="msg" style="color:#c33;margin-top:8px"></p>
+  </div>
+  <script>
+    async function doLogin(){
+      const u = document.getElementById('username').value.trim();
+      const p = document.getElementById('password').value || '';
+      const msg = document.getElementById('msg');
+      msg.textContent='';
+      if(!u){ msg.textContent='请输入用户名'; return; }
+      try{
+        const res = await fetch('/login', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({username:u, password:p})});
+        const data = await res.json();
+        if(data && data.success){
+          // 登录成功，跳转到聊天页
+          window.location.href = '/chat';
+        } else {
+          msg.textContent = data.error || '登录失败';
+        }
+      }catch(e){ msg.textContent = '网络错误'; }
+    }
+  </script>
+</body>
+</html>

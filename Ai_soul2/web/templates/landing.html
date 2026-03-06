@@ -1,0 +1,1718 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>心语AI</title>
+    <style>
+        /* 增强版样式 */
+        :root{
+            --header-height:64px;
+            --purple-1:#6e40f5; /* 深紫 */
+            --purple-2:#8c5cff; /* 浅紫 */
+            --purple-3:#a883ff; /* 超浅紫 */
+            --page-bg:#f4f8fc;
+            --card:#ffffff;
+            --muted:#8b97aa;
+            --footer:#2b3642;
+            --accent:#ff6b6b;
+            --success:#4ecdc4;
+            --shadow-sm:0 1px 3px rgba(0,0,0,0.1);
+            --shadow-md:0 4px 12px rgba(0,0,0,0.12);
+            --shadow-lg:0 20px 40px rgba(0,0,0,0.15);
+            --shadow-xl:0 30px 60px rgba(0,0,0,0.2);
+        }
+        *{box-sizing:border-box}        html{scroll-behavior:smooth}        html,body{height:100%}
+        body{margin:0;padding-top:var(--header-height);font-family: 'Microsoft YaHei',Arial,sans-serif;background:var(--page-bg);color:#142030}
+        /* container width matched to screenshot */
+        .wrap{width:1200px;margin:0 auto;padding:0 16px}
+        /* 顶部导航：白底、左侧logo、右侧菜单与头像 */
+        header.top{background:#fff;border-bottom:1px solid rgba(0,0,0,0.03);height:var(--header-height);display:flex;align-items:center;position:fixed;top:0;left:0;right:0;z-index:90}
+        header.top .wrap{display:flex;align-items:center;justify-content:space-between}
+        .brand{display:flex;align-items:center;gap:12px}
+        .brand .logo{width:36px;height:36px;border-radius:6px;background:linear-gradient(135deg,var(--purple-1),var(--purple-2));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800}
+        nav.links{display:flex;gap:18px;align-items:center}
+        nav.links a{color:#2b3642;text-decoration:none;font-weight:600;transition:all 0.18s;padding:4px 6px;border-radius:8px}
+        nav.links a:hover{color:var(--purple-1)}
+        nav.links a.hover-active{background:rgba(110,64,245,0.08);color:var(--purple-1)}
+        nav.links a.active{background:var(--purple-1);color:#fff;padding:6px 14px;border-radius:999px;font-weight:700;text-decoration:none;box-shadow:0 8px 24px rgba(110,64,245,0.12)}
+        .avatar{width:40px;height:40px;border-radius:50%;background:#fff;border:1px solid rgba(0,0,0,0.06);display:flex;align-items:center;justify-content:center;cursor:pointer}
+        /* 英雄区：大紫色背景，左文案、右浮动卡片 */
+        .hero{background:linear-gradient(135deg,var(--purple-1),var(--purple-2));color:#fff;padding:100px 0 80px;position:relative;overflow:hidden}
+        .hero::before{content:'';position:absolute;top:-40px;left:-150px;width:500px;height:500px;border-radius:50%;background:rgba(255,255,255,0.12);filter:blur(100px);z-index:0;animation:heroPulse 4s ease-in-out infinite alternate}
+        .hero::after{content:'';position:absolute;bottom:-20px;right:-120px;width:400px;height:400px;border-radius:50%;background:rgba(255,255,255,0.10);filter:blur(80px);z-index:0;animation:heroPulse 6s ease-in-out infinite alternate-reverse}
+        @keyframes heroPulse {
+            0% { transform: scale(1); opacity: 0.7 }
+            100% { transform: scale(1.15); opacity: 1 }
+        }
+        .hero .wrap{display:flex;align-items:center;gap:30px;position:relative;z-index:1}
+        .hero-left{flex:1}
+        .hero-left h1{font-size:42px;line-height:1.05;margin:0 0 12px;font-weight:800}
+        .hero-left p.lead{margin:0 0 20px;color:rgba(255,255,255,0.95);font-size:16px}
+        .hero-left .cta{display:flex;gap:12px}
+        .btn{padding:10px 20px;border-radius:999px;border:none;cursor:pointer;font-weight:700;transition:all 0.3s}
+        .btn-start{background:#fff;color:var(--purple-1)}
+        .btn-start:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(255,255,255,0.3)}
+        .btn-more{background:transparent;border:1px solid rgba(255,255,255,0.25);color:#fff;transition:all 0.3s}
+        .btn-more:hover{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.5)}
+        /* 统计数字行 */
+        .stats{display:flex;gap:16px;margin-top:22px}
+        .stat{display:flex;flex-direction:column;align-items:center;background:rgba(255,255,255,0.12);padding:8px 12px;border-radius:12px;min-width:80px}
+        .stat .num{font-size:20px;font-weight:800;color:#fff}
+        .stat .label{font-size:12px;color:rgba(255,255,255,0.95);opacity:0.95}
+        /* 右侧三个浮动小卡片 —— 使用绝对定位摆放 */
+        .hero-cards{position:relative;width:360px;height:220px}
+        .small-card{width:104px;height:104px;border-radius:16px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--purple-1);box-shadow:0 24px 56px rgba(111,64,245,0.12);position:absolute;transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);cursor:pointer;animation:float 4s ease-in-out infinite alternate;background:linear-gradient(135deg, rgba(255,255,255,1), rgba(248,250,255,1))}
+        @keyframes float {
+            0% { transform: translateY(0px) rotate(0deg) }
+            50% { transform: translateY(-12px) rotate(1deg) }
+            100% { transform: translateY(-8px) rotate(-1deg) }
+        }
+        .small-card:hover{transform:translateY(-8px) scale(1.05) rotate(0deg);box-shadow:0 32px 72px rgba(111,64,245,0.2);animation-play-state:paused}
+        .card-1{right:60px;top:12px}
+        .card-2{right:130px;top:90px}
+        .card-3{right:12px;top:70px}
+        /* 英雄底部波浪：更宽并与背景颜色衔接 */
+        .wave{position:absolute;left:0;right:0;bottom:-3px}
+        /* 核心功能区域 */
+        .section{padding:72px 0;background:var(--page-bg)}
+        .section h2{color:var(--purple-1);text-align:center;margin:0;font-size:28px;font-weight:800}
+        .section p.sub{color:var(--muted);text-align:center;margin-top:12px;font-size:14px}
+        .features{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px}
+        .feature{background:var(--card);border-radius:16px;padding:36px;box-shadow:var(--shadow-sm);min-height:200px;border:1px solid rgba(111,64,245,0.08);display:flex;flex-direction:column;align-items:center;text-align:center;animation:fadeInUp 0.8s ease-out;opacity:0;animation-fill-mode:forwards}
+        .feature:nth-child(1){animation-delay:0.1s}
+        .feature:nth-child(2){animation-delay:0.2s}
+        .feature:nth-child(3){animation-delay:0.3s}
+        .feature:nth-child(4){animation-delay:0.4s}
+        @keyframes fadeInUp {
+            from { opacity:0; transform:translateY(25px) }
+            to { opacity:1; transform:translateY(0) }
+        }
+        .feature-icon{width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,var(--purple-1),var(--purple-2));display:flex;align-items:center;justify-content:center;color:white;font-size:36px;margin-bottom:24px;transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1)}
+        .feature:hover{box-shadow:var(--shadow-lg);transform:translateY(-10px) scale(1.02);border-color:rgba(111,64,245,0.2);transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1)}
+        .feature:hover .feature-icon{transform:scale(1.15) rotate(10deg);transition:transform 0.4s cubic-bezier(0.4, 0, 0.2, 1)}
+        .feature h4{margin:0 0 12px;font-size:18px;color:var(--purple-1);transition:all 0.3s}
+        .feature p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+        /* 适用场景：紫色卡片布局 */
+        .scenes{display:flex;gap:28px;flex-wrap:wrap;justify-content:center;margin-top:52px}
+        .scene{width:230px;height:150px;border-radius:20px;background:linear-gradient(135deg,var(--purple-1),var(--purple-3));color:#fff;padding:24px;box-shadow:0 2px 8px rgba(111,64,245,0.12),0 16px 48px rgba(111,64,245,0.15);display:flex;flex-direction:column;transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);cursor:pointer;position:relative;overflow:hidden}
+        .scene::before{content:attr(data-number);position:absolute;top:12px;right:16px;font-size:80px;font-weight:900;color:rgba(255,255,255,0.08);font-family:Arial}
+        .scene:hover{box-shadow:0 4px 16px rgba(17,24,39,0.15),0 24px 64px rgba(111,64,245,0.25);transform:translateY(-6px) scale(1.02);animation-play-state:paused}
+        .scene .title{font-weight:700;margin-top:20px;font-size:18px;transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1)}
+        .scene p{margin-top:10px;font-size:14px;color:rgba(255,255,255,0.92);transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);line-height:1.5}
+        @keyframes pulse {
+            0%, 100% { transform: scale(1) }
+            50% { transform: scale(1.02) }
+        }
+        @keyframes popupSlideUp {
+            from { opacity:0; transform:translateY(20px) }
+            to { opacity:1; transform:translateY(0) }
+        }
+        .scene{animation:pulse 4s ease-in-out infinite}
+        .scene:hover .title{transform:scale(1.08) translateY(-2px)}
+        .scene:hover p{transform:translateY(-4px) scale(1.02)}
+        /* 关于/联系我们 */
+        .about{padding:80px 0 60px;background:linear-gradient(180deg, transparent, rgba(110,64,245,0.04));}
+        .about .wrap{display:flex;gap:60px;align-items:center}
+        .about .left{flex:1}
+        .about .right{width:380px}
+        .float-box{background:linear-gradient(135deg, rgba(255,255,255,0.8), rgba(255,255,255,0.95));padding:32px;border-radius:20px;box-shadow:0 12px 48px rgba(111,61,247,0.12);text-align:center;border:1px solid rgba(111,64,245,0.08);backdrop-filter:blur(10px);transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1)}
+        .float-box:hover{transform:translateY(-4px);box-shadow:0 20px 64px rgba(111,61,247,0.16)}
+        /* 联系卡片 */
+        .contact{display:flex;gap:24px;justify-content:center;margin-top:36px;flex-wrap:wrap}
+        .contact .pill{background:var(--card);padding:20px 26px;border-radius:18px;box-shadow:var(--shadow-sm);display:flex;align-items:center;gap:16px;transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);border:1px solid rgba(111,64,245,0.06);cursor:pointer}
+        .contact .pill:hover{box-shadow:var(--shadow-md);transform:translateY(-4px);border-color:rgba(111,64,245,0.15)}
+        .contact .pill .icon{width:40px;height:40px;border-radius:10px;background:linear-gradient(135deg,var(--purple-1),var(--purple-2));display:flex;align-items:center;justify-content:center;color:#fff;font-size:18px;transition:all 0.3s}
+        .contact .pill:hover .icon{transform:scale(1.1);box-shadow:0 8px 20px rgba(111,61,247,0.3)}
+        /* 页脚 */
+        footer{background:linear-gradient(135deg,var(--footer),#1f2937);color:#a8b8d8;padding:48px 0 36px;margin-top:48px;border-top:1px solid rgba(255,255,255,0.05)}
+        footer .wrap{display:flex;justify-content:space-between;align-items:flex-start}
+        footer .cols{display:flex;gap:40px}
+        footer a{color:#a8b8d8;text-decoration:none;transition:all 0.3s}
+        footer a:hover{color:#fff}
+        /* 聊天浮窗：右下 - 可拖拽、自动吸附、自动隐藏 */
+        .chat-fab{
+            position:fixed;
+            right:18px;
+            bottom:18px;
+            width:60px;
+            height:60px;
+            border-radius:50%;
+            background:linear-gradient(135deg, var(--purple-1), var(--purple-3));
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            color:#fff;
+            font-size:32px;
+            box-shadow:0 16px 48px rgba(111,61,247,0.32);
+            cursor:grab;
+            transition:all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            user-select:none;
+            z-index:999;
+            touch-action:none;
+            animation:fabPulse 2.5s ease-in-out infinite;
+        }
+        /* 全屏聊天覆盖层（与示例图片风格） */
+        /* 使用你的背景图片（已移动到 static/images） */
+        #chatOverlay{position:fixed;inset:0;background:linear-gradient(rgba(2,6,23,0.6), rgba(2,6,23,0.6)), url('/static/images/chat_bg.png') center/cover no-repeat;z-index:1100;display:none;align-items:stretch;justify-content:center}
+        /* panel 在 full-screen 模式下撑满屏幕 - 采用透明以便展示背景图 */
+        #chatOverlay .panel{display:flex;flex:1;max-width:1200px;margin:0;border-radius:12px;overflow:hidden;background:transparent;box-shadow:0 40px 120px rgba(2,6,23,0.7);transition:all .32s ease}
+        /* 强制 fullscreen panel 铺满视口并覆盖页面留白（使用高优先级以覆盖其他样式） */
+        #chatOverlay .panel.fullscreen{max-width:none;margin:0;border-radius:0;height:100% ; align-items:stretch;box-shadow:none;background:transparent}
+        #chatOverlay .panel.fullscreen{position:fixed !important; inset:0 !important; top:0 !important; left:0 !important; right:0 !important; bottom:0 !important; margin:0 !important; border-radius:0 !important; box-shadow:none !important; background:transparent !important}
+        /* 当 panel 进入 fullscreen 模式时，让 chat-box 覆盖整个可用区域（紧贴屏幕边缘） */
+        #chatOverlay .panel.fullscreen .main{padding:0}
+        #chatOverlay .panel.fullscreen .chat-box{width:100%;max-width:none;height:100%;margin:0;border-radius:0;padding:0;box-shadow:none}
+        /* 在 panel.fullscreen 下，sidebar 固定宽度，main 为剩余宽度，chat-box 填满 main */
+        #chatOverlay .panel.fullscreen .sidebar{width:320px;flex:0 0 320px}
+        #chatOverlay .panel.fullscreen .main{flex:1 1 auto;display:flex;flex-direction:column}
+        #chatOverlay .panel.fullscreen .main .chat-box{width:100%;height:100%}
+        /* 当侧边栏收起为固定窄栏时，给 main 留出足够左内边距以避免被遮挡（使用 CSS 变量统一宽度） */
+        :root { --sidebar-collapsed-width: 64px; }
+        #chatOverlay .panel.fullscreen .sidebar.collapsed + .main{padding-left:calc(var(--sidebar-collapsed-width,64px) + 16px)}
+        /* 当侧边栏收起并透明时，移除侧边栏的可见背景（避免黑条） */
+        #chatOverlay .sidebar.collapsed{background:transparent !important; border-right:none !important; box-shadow:none !important}
+        /* 消息区顶/底都贴紧，输入区也贴合四边 */
+        #chatOverlay .panel.fullscreen .chat-box .chat-messages{padding:0;margin-bottom:0}
+        #chatOverlay .panel.fullscreen .chat-box .input-row{padding:0}
+        /* 同时移除输入和发送按钮在 fullscreen 下的额外外边距与圆角，使其贴合边缘 */
+        #chatOverlay .panel.fullscreen .chat-box .input-row input{border-radius:0;padding:12px 14px}
+        #chatOverlay .panel.fullscreen .chat-box .input-row button{border-radius:0;padding:12px 16px}
+        /* 更大的 header logo */
+        #chatOverlay .chat-header .chat-header-logo{width:64px;height:64px;border-radius:12px}         /* 半透明侧边栏 + 毛玻璃效果 */
+        #chatOverlay .sidebar{position:relative;width:320px;background:rgba(6,10,16,0.6);backdrop-filter:blur(8px);color:#cbd5e1;padding:12px;overflow:hidden;border-right:1px solid rgba(255,255,255,0.03);display:flex;flex-direction:column;transition:width .28s ease}
+        /* 折叠侧边栏使用统一宽度并锚定到视口左侧，确保不会被裁切 */
+        #chatOverlay .sidebar.collapsed{width:var(--sidebar-collapsed-width,64px);padding:8px;position:fixed;left:0;top:0;bottom:0;z-index:1200;overflow:visible;transition:width .28s ease,left .28s ease;background:transparent;border-right:none;box-shadow:none;display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:12px} 
+        /* collapsed: 使用平滑过渡隐藏/显示子项（opacity + transform），避免直接使用 display 导致无法过渡 */
+        #chatOverlay .sidebar .logo-wrap, #chatOverlay .sidebar .convo-list, #chatOverlay .sidebar .sidebar-footer{transition:opacity .28s cubic-bezier(.2,.8,.2,1), transform .28s cubic-bezier(.2,.8,.2,1), visibility .28s;}
+        #chatOverlay .sidebar.collapsed .logo-wrap, #chatOverlay .sidebar.collapsed .convo-list, #chatOverlay .sidebar.collapsed .sidebar-footer{opacity:0;transform:translateX(-6px);visibility:hidden;pointer-events:none}
+        #chatOverlay .sidebar.collapsed .sidebar-actions{flex-direction:row;justify-content:flex-start;gap:8px;align-items:center;padding-top:8px;padding-left:6px}
+        #chatOverlay .sidebar.collapsed .sidebar-actions button{z-index:1220} 
+        #chatOverlay .sidebar.collapsed .btn-toggle{}
+        #chatOverlay .sidebar.collapsed .sidebar-top{height:56px;justify-content:center}
+        #chatOverlay .sidebar{overflow:visible;transition:width .36s cubic-bezier(.2,.8,.2,1), left .36s cubic-bezier(.2,.8,.2,1)}
+        /* 顶部区域（logo + 操作） */
+        /* 确保折叠时的新建图标支持文字显示（自动宽度、单行、省略） */
+        #chatOverlay .sidebar .newConvoIcon{opacity:0;visibility:hidden;transform:translateX(-6px);transition:opacity .28s cubic-bezier(.2,.8,.2,1), transform .28s cubic-bezier(.2,.8,.2,1), visibility .28s;background:linear-gradient(135deg,var(--purple-1),var(--purple-2));color:#fff;border:none;border-radius:10px;padding:6px 10px;cursor:pointer;align-items:center;justify-content:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:220px;font-size:13px;min-width:40px}
+        #chatOverlay .sidebar.collapsed .newConvoIcon{opacity:1;visibility:visible;transform:none}
+        #chatOverlay .sidebar .newConvoIcon[aria-hidden='true']{pointer-events:none}
+        #chatOverlay .sidebar #newConvoBtn{transition:opacity .22s ease, visibility .22s ease}
+        #chatOverlay .sidebar.collapsed #newConvoBtn{opacity:0;visibility:hidden;pointer-events:none}
+        #chatOverlay .sidebar.collapsed .logo-wrap img{width:28px;height:28px} 
+        #chatOverlay .sidebar .sidebar-top{display:flex;align-items:center;gap:8px;padding:8px}
+        #chatOverlay .sidebar .logo-wrap{display:flex;align-items:center;gap:8px}
+        #chatOverlay .sidebar .logo-wrap img{width:36px;height:36px;border-radius:8px;transition:all .24s ease}
+        #chatOverlay .sidebar .logo-wrap img{width:36px;height:36px;border-radius:8px;transition:all .24s ease}
+        #chatOverlay .sidebar .logo-wrap .logo-text{font-weight:700;color:#fff}
+        #chatOverlay .sidebar.collapsed .logo-wrap img{width:28px;height:28px}
+        #chatOverlay .sidebar.collapsed .logo-wrap .logo-text{display:none}
+        #chatOverlay .sidebar .sidebar-actions{margin-left:auto;display:flex;gap:8px;align-items:center}
+        #chatOverlay .sidebar #newConvoBtn{display:inline-block;width:calc(100% - 24px);box-sizing:border-box;margin:6px 0;padding:8px 12px;border-radius:8px;background:linear-gradient(135deg,var(--purple-1),var(--purple-2));color:#fff;border:none;cursor:pointer}
+        #chatOverlay .sidebar.collapsed #newConvoBtn{display:none !important}
+        #chatOverlay .sidebar .btn-toggle{background:transparent;border:none;color:#9aa6b2;cursor:pointer;padding:6px;border-radius:6px;display:flex;align-items:center;justify-content:center;width:36px;height:36px}
+
+        /* 折叠时隐藏完整的新建按钮 */
+        #chatOverlay .sidebar.collapsed #newConvoBtn{display:none !important} 
+        /* 会话列表区域，滚动不影响底部按钮 */
+        #chatOverlay .sidebar .convo-list{overflow:auto;flex:1;padding:6px 6px 96px 6px}
+        
+        /* 左侧会话列表滚动条优化 */
+        #chatOverlay .sidebar .convo-list::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        #chatOverlay .sidebar .convo-list::-webkit-scrollbar-track {
+            background: transparent;
+            border-radius: 10px;
+        }
+        
+        #chatOverlay .sidebar .convo-list::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, rgba(110, 64, 245, 0.5), rgba(140, 92, 255, 0.5));
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            transition: all 0.3s ease;
+        }
+        
+        #chatOverlay .sidebar .convo-list::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, rgba(110, 64, 245, 0.8), rgba(140, 92, 255, 0.8));
+            background-clip: padding-box;
+            box-shadow: 0 0 8px rgba(110, 64, 245, 0.4);
+        }
+        
+        #chatOverlay .sidebar .convo-list::-webkit-scrollbar-thumb:active {
+            background: linear-gradient(180deg, var(--purple-1), var(--purple-2));
+            background-clip: padding-box;
+        }
+        
+        #chatOverlay .convo-item{padding:10px 12px;border-radius:10px;margin-bottom:8px;color:#cbd5e1;cursor:pointer;display:flex;flex-direction:column}
+        #chatOverlay .convo-item .time{font-size:12px;color:#9aa6b2;margin-top:6px}
+        #chatOverlay .convo-item.selected{background:linear-gradient(90deg, rgba(110,64,245,0.12), rgba(139,92,255,0.05));color:#fff;box-shadow:inset 0 0 0 1px rgba(110,64,245,0.06)}
+        #chatOverlay .convo-item button{background:transparent;border:none;color:#9aa6b2;cursor:pointer;padding:4px;border-radius:6px}
+        #chatOverlay .convo-item button:hover{background:rgba(255,255,255,0.02);color:#fff}
+        /* 底部固定操作按钮 */
+        #chatOverlay .sidebar .sidebar-footer{position:absolute;left:12px;right:12px;bottom:12px;display:flex;gap:8px;justify-content:space-between}
+        #chatOverlay .sidebar .sidebar-footer button{flex:1;padding:10px;border-radius:8px;border:none;cursor:pointer}
+        #chatOverlay .sidebar .sidebar-footer .btn-exit{background:rgba(255,255,255,0.04);color:#fff}
+        #chatOverlay .sidebar .sidebar-footer .btn-logout{background:linear-gradient(90deg,#f63a5b,#fba025);color:#fff}
+        #chatOverlay .main{flex:1;display:flex;flex-direction:column;padding:36px;position:relative;align-items:stretch;justify-content:center}
+        /* 聊天主体：增加 header（可在首条回复后隐藏） */
+        /* 默认去掉大黑框视觉：在未compact时展示为透明容器，仅显示中央引导（center-empty） */
+        #chatOverlay .chat-box{width:100%;max-width:960px;background:transparent;border-radius:12px;padding:20px;min-height:420px;color:#e6eef8;display:flex;flex-direction:column;align-items:stretch;box-shadow:none;transition:all .25s ease}
+        /* 居中模式（overlay 打开时）：已移除紫色背景，保持圆角与内边距 */
+        #chatOverlay .panel.fullscreen .chat-box.centered{background:transparent;border-radius:28px;padding:36px;min-height:360px;max-width:980px;margin:0 auto;display:flex;flex-direction:column;align-items:stretch;justify-content:center;position:relative;box-shadow:none} 
+        /* 备份：保持通用 centered 样式以兼容其他场景（移除紫色背景） */
+        #chatOverlay .chat-box.centered{background:transparent;border-radius:28px;padding:36px}
+        /* 中心模式中隐藏顶部 header，使用 center-empty 显示 logo 与文案 */
+        #chatOverlay .chat-box.centered .chat-header{display:none}
+        #chatOverlay .chat-box.centered .chat-header .chat-header-logo{width:56px;height:56px;border-radius:12px}
+        #chatOverlay .chat-box.centered .chat-messages{display:flex;flex-direction:column}
+        /* 中央引导以绝对层显示在上方，便于展示 logo 与文案 */
+        #chatOverlay .chat-box.centered .center-empty{position:absolute;top:28%;left:50%;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;gap:10px;padding:6px;margin:0;background:transparent;color:#111}
+        #chatOverlay .chat-box.centered .center-empty h2{margin:0;color:#111;font-weight:800}
+        #chatOverlay .chat-box.centered .center-empty p{margin:0;color:rgba(0,0,0,0.6)}
+        /* 居中状态下将输入框表现为屏幕中间的大圆角输入条（可聚焦），位置更自然并更长 */
+        #chatOverlay .chat-box.centered .input-row{position:absolute;left:50%;top:62%;transform:translate(-50%,-50%);width:min(920px,calc(100% - 240px));display:flex;gap:12px;align-items:center;pointer-events:auto}
+        #chatOverlay .chat-box.centered .input-row input{width:100%;padding:18px 22px;border-radius:28px;background:linear-gradient(180deg, rgba(168,133,255,0.12), rgba(139,92,255,0.08));border:1px solid rgba(139,92,255,0.12);color:#0f172a;box-shadow:0 18px 48px rgba(139,92,255,0.06);font-size:16px;backdrop-filter:blur(6px)}
+        #chatOverlay .chat-box.centered .input-row button{border-radius:999px;padding:12px 16px;background:linear-gradient(135deg,var(--purple-2),var(--purple-1));border:none;color:#fff;box-shadow:0 10px 36px rgba(110,64,245,0.14)}
+        /* 确保在 centered 时消息区保留足够下边距避免被输入遮挡 */
+        #chatOverlay .chat-box.centered .chat-messages{padding-bottom:220px}
+        /* compact 状态：靠底部并占据侧边栏外的剩余可用全屏区域；保持圆角但略小 */
+        #chatOverlay .chat-box.compact{min-height:260px;max-height:70vh;margin-top:auto;margin-bottom:36px;border-radius:18px}
+        /* 当 panel 有 compact-mode 时，让 main 区靠底部排列，并让 chat-box 铺满除侧边栏外的剩余空间 */
+        #chatOverlay .panel.compact-mode .main{justify-content:flex-end;padding-bottom:36px}
+        #chatOverlay .panel.compact-mode .chat-box{max-width:none;width:100%;height:calc(100% - 72px);margin:0;border-radius:12px}
+        #chatOverlay .chat-box .chat-header{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid rgba(255,255,255,0.03);margin-bottom:12px;transition:height .28s ease, padding .28s ease, margin .28s ease, opacity .28s ease}
+        #chatOverlay .chat-header .chat-header-logo{width:44px;height:44px;border-radius:8px}
+        #chatOverlay .chat-box.hide-intro .chat-header{height:0;padding:0;margin:0;opacity:0;overflow:hidden}
+        /* 消息列表：使用列方向的 flex 布局，使每条消息可使用 align-self 来左右对齐 */
+        #chatOverlay .chat-messages{flex:1;overflow:auto;padding:8px 6px;margin-bottom:12px;display:flex;flex-direction:column;gap:8px}
+        
+        /* 聊天消息区域滚动条优化 */
+        #chatOverlay .chat-messages::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        #chatOverlay .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+            border-radius: 10px;
+        }
+        
+        #chatOverlay .chat-messages::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, rgba(110, 64, 245, 0.5), rgba(140, 92, 255, 0.5));
+            border-radius: 10px;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            transition: all 0.3s ease;
+        }
+        
+        #chatOverlay .chat-messages::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(180deg, rgba(110, 64, 245, 0.8), rgba(140, 92, 255, 0.8));
+            background-clip: padding-box;
+            box-shadow: 0 0 8px rgba(110, 64, 245, 0.4);
+        }
+        
+        #chatOverlay .chat-messages::-webkit-scrollbar-thumb:active {
+            background: linear-gradient(180deg, var(--purple-1), var(--purple-2));
+            background-clip: padding-box;
+        }
+        
+        /* 消息气泡自适应内容宽度（根据最长一行定宽） */
+        #chatOverlay .msg-user,#chatOverlay .msg-ai{display:inline-block;white-space:pre-wrap;word-break:break-word;padding:10px 14px;margin:6px 0}
+        #chatOverlay .msg-user{align-self:flex-end;background:linear-gradient(135deg,var(--purple-1),var(--purple-2));color:#fff;border-radius:18px;max-width:76%;width:fit-content}
+        #chatOverlay .msg-ai{align-self:flex-start;background:rgba(255,255,255,0.06);color:#e8eef9;border-radius:12px;max-width:76%;width:fit-content}
+        #chatOverlay .msg-ai.loading{position:relative;opacity:0.95}
+        /* typing dots animation */
+        #chatOverlay .typing-dots{display:inline-flex;gap:6px;margin-left:6px;vertical-align:middle}
+        #chatOverlay .typing-dots i{width:6px;height:6px;background:#fff;border-radius:50%;display:inline-block;opacity:0.18;transform:translateY(0);animation:typingDot 1s infinite}
+        #chatOverlay .typing-dots i:nth-child(1){animation-delay:0s}
+        #chatOverlay .typing-dots i:nth-child(2){animation-delay:0.15s}
+        #chatOverlay .typing-dots i:nth-child(3){animation-delay:0.3s}
+        @keyframes typingDot{0%{opacity:0.18;transform:translateY(0)}50%{opacity:1;transform:translateY(-6px)}100%{opacity:0.18;transform:translateY(0)}}
+        #chatOverlay .input-row{display:flex;gap:8px;align-items:center}
+        #sendChatBtn[disabled]{opacity:0.6;cursor:not-allowed}
+        #chatOverlay .input-row input{flex:1;padding:14px 18px;border-radius:28px;background:linear-gradient(180deg, rgba(168,133,255,0.08), rgba(139,92,255,0.06));border:1px solid rgba(139,92,255,0.10);color:#fff;box-shadow:0 8px 24px rgba(110,64,245,0.06);font-size:15px;backdrop-filter:blur(4px)}
+        /* 语音输入按钮样式 */
+        #voiceBtn{background:transparent;border:1px solid rgba(255,255,255,0.04);border-radius:999px;padding:8px 12px;color:#fff;cursor:pointer;transition:all .24s cubic-bezier(.2,.8,.2,1);font-size:16px}
+        #voiceBtn:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(110,64,245,0.06)}
+        #voiceBtn.active{background:linear-gradient(135deg,var(--purple-1),var(--purple-2));box-shadow:0 10px 36px rgba(110,64,245,0.12);color:#fff}
+        #voiceBtn .dot{display:inline-block;width:8px;height:8px;background:#ff4d4f;border-radius:50%;margin-left:8px;vertical-align:middle;animation:blink .9s infinite}
+        @keyframes blink{0%{opacity:0.2}50%{opacity:1}100%{opacity:0.2}}
+        #chatOverlay .center-empty{display:flex;flex-direction:column;align-items:center;gap:18px;color:#cbd5e1}
+        #chatOverlay .center-empty h2{color:#fff;margin:0}
+        #chatOverlay .center-empty p{max-width:640px;text-align:center;color:#9aa6b2}
+        /* 中央引导的淡出动画（首次发送时使用 .intro-hidden） */
+        #chatOverlay .center-empty{transition:opacity .52s cubic-bezier(.2,.8,.2,1), transform .52s cubic-bezier(.2,.8,.2,1)}
+        #chatOverlay .center-empty.intro-hidden{opacity:0;transform:translateY(12px) scale(.96);pointer-events:none;visibility:hidden !important}
+        /* 中央图标的缩放与淡出同步 */
+        #chatOverlay .center-empty > div img{transition:transform .52s cubic-bezier(.2,.8,.2,1), opacity .52s cubic-bezier(.2,.8,.2,1)}
+        #chatOverlay .center-empty.intro-hidden > div img{transform:scale(.86);opacity:0}
+        #chatOverlay .close-btn{position:absolute;top:12px;right:12px;background:transparent;border:none;color:#9aa6b2;font-size:18px;cursor:pointer}
+        @media(max-width:900px){
+            #chatOverlay .panel{flex-direction:column}
+            #chatOverlay .sidebar{width:100%;height:220px;display:flex;flex-direction:column}
+            #chatOverlay .main{padding:12px}
+            #chatOverlay .chat-box{padding:16px}
+        }
+        @keyframes fabPulse {
+            0%, 100% { transform:scale(1); box-shadow:0 16px 48px rgba(111,61,247,0.32); }
+            50% { transform:scale(1.15); box-shadow:0 20px 64px rgba(111,61,247,0.45); }
+        }
+        .chat-fab:hover{transform:scale(1.2);animation:fabPulse 2s ease-in-out infinite;box-shadow:0 20px 72px rgba(111,61,247,0.45)}
+        .chat-fab.dragging{cursor:grabbing;transition:none;animation:none}
+        .chat-fab.hidden-half{transition:left 0.5s ease, top 0.5s ease;animation:none}
+        @keyframes popupSlideUp {
+            from { opacity:0; transform:translateY(20px) }
+            to { opacity:1; transform:translateY(0) }
+        }
+        .chat-popup{position:fixed;right:18px;bottom:86px;width:320px;background:#fff;border-radius:16px;box-shadow:var(--shadow-xl);padding:16px;font-size:14px;line-height:1.6;animation:popupSlideUp 0.4s ease-out;animation-fill-mode:forwards}
+        /* 游戏模态框 */
+        .game-modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);display:none;z-index:1888;align-items:center;justify-content:center;animation:fadeIn 0.3s ease-out}
+        .game-modal.show{display:flex}
+        .game-modal-content{background:#fff;border-radius:16px;width:90%;max-width:900px;height:90vh;max-height:900px;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,0.3);display:flex;flex-direction:column;position:relative;animation:slideInCenter 0.4s cubic-bezier(0.34,1.56,0.64,1)}
+        .game-modal-header{display:flex;align-items:center;justify-content:space-between;padding:20px;border-bottom:1px solid rgba(0,0,0,0.08);background:linear-gradient(135deg,var(--purple-1),var(--purple-2));color:#fff}
+        .game-modal-header h2{margin:0;font-size:20px}
+        .game-modal-close{background:rgba(255,255,255,0.2);border:none;color:#fff;font-size:24px;cursor:pointer;width:40px;height:40px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:all 0.2s ease}
+        .game-modal-close:hover{background:rgba(255,255,255,0.3);transform:scale(1.1)}
+        .game-modal-body{flex:1;overflow:auto;padding:0;scrollbar-color:var(--purple-1) rgba(0,0,0,0.05);scrollbar-width:thin}
+        /* 游戏模态框滚动条优化 */
+        .game-modal-body::-webkit-scrollbar{width:12px;height:12px}
+        .game-modal-body::-webkit-scrollbar-track{background:rgba(0,0,0,0.05);border-radius:6px}
+        .game-modal-body::-webkit-scrollbar-thumb{background:linear-gradient(135deg,var(--purple-1),var(--purple-2));border-radius:6px;border:2px solid rgba(0,0,0,0.05);cursor:pointer;transition:all 0.3s cubic-bezier(0.4,0,0.2,1)}
+        .game-modal-body::-webkit-scrollbar-thumb:hover{background:linear-gradient(135deg,var(--purple-2),var(--purple-3));box-shadow:0 0 12px rgba(111,64,245,0.4);transform:scaleX(1.1)}
+        .game-modal-body iframe{width:100%;height:100%;border:none}
+        @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+        @keyframes slideInCenter{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
+        /* 辅助 */
+        @media(max-width:1100px){.wrap{width:95%}.features{grid-template-columns:repeat(2,1fr)}.hero .wrap{flex-direction:column}.hero-cards{width:100%;height:160px}.hero-right{width:100%}}
+        @media(max-width:640px){.features{grid-template-columns:1fr}.scenes{flex-direction:column}.scene{width:100%}}
+        
+        /* 登录弹窗样式 */
+        #loginModal{
+            display:none;
+            position:fixed;
+            left:0;
+            top:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.5);
+            z-index:1000;
+            align-items:center;
+            justify-content:center;
+        }
+        #loginModal.show{display:flex}
+        
+        #loginModal .modal-content{
+            background:#fff;
+            border-radius:12px;
+            padding:32px;
+            width:90%;
+            max-width:400px;
+            box-shadow:0 10px 50px rgba(0,0,0,0.2);
+        }
+        
+        #loginModal h3{
+            margin:0 0 8px;
+            font-size:24px;
+            font-weight:800;
+            color:var(--purple-1);
+        }
+        
+        #loginModal .subtitle{
+            color:var(--muted);
+            font-size:14px;
+            margin-bottom:24px;
+        }
+        
+        #loginModal input{
+            width:100%;
+            padding:12px 16px;
+            border:2px solid rgba(0,0,0,0.08);
+            border-radius:8px;
+            margin-bottom:12px;
+            font-size:14px;
+            font-family:inherit;
+            transition:all 0.3s;
+        }
+        
+        #loginModal input:focus{
+            outline:none;
+            border-color:var(--purple-1);
+            box-shadow:0 0 0 3px rgba(110,64,245,0.1);
+        }
+        
+        #loginModal button{
+            width:100%;
+            padding:12px;
+            background:linear-gradient(135deg,var(--purple-1),var(--purple-2));
+            color:#fff;
+            border:none;
+            border-radius:8px;
+            font-weight:600;
+            cursor:pointer;
+            transition:all 0.3s;
+            margin-top:12px;
+        }
+        
+        #loginModal button:hover{
+            transform:translateY(-1px);
+            box-shadow:0 4px 12px rgba(110,64,245,0.3);
+        }
+        
+        #loginModal .error{
+            color:#c33;
+            font-size:13px;
+            margin-top:12px;
+            text-align:center;
+        }
+        
+        #loginModal .close{
+            position:absolute;
+            right:16px;
+            top:16px;
+            font-size:24px;
+            cursor:pointer;
+            color:var(--muted);
+            background:none;
+            border:none;
+            width:32px;
+            height:32px;
+            padding:0;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            transition:all 0.3s;
+        }
+        
+        #loginModal .close:hover{
+            color:var(--purple-1);
+        }
+        
+        /* 提示弹窗 */
+        #noticeModal{
+            display:none;
+            position:fixed;
+            left:0;
+            top:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.5);
+            z-index:999;
+            align-items:center;
+            justify-content:center;
+        }
+        
+        #noticeModal.show{display:flex}
+        
+        #noticeModal .modal-content{
+            background:#fff;
+            border-radius:12px;
+            padding:32px;
+            width:90%;
+            max-width:350px;
+            text-align:center;
+            box-shadow:0 10px 50px rgba(0,0,0,0.2);
+        }
+        
+        #noticeModal h3{
+            margin:0 0 12px;
+            font-size:20px;
+            color:var(--purple-1);
+        }
+        
+        #noticeModal p{
+            color:var(--muted);
+            margin:0 0 24px;
+            line-height:1.6;
+        }
+        
+        #noticeModal .modal-buttons{
+            display:flex;
+            gap:12px;
+            justify-content:center;
+        }
+        
+        #noticeModal button{
+            padding:10px 20px;
+            border:none;
+            border-radius:8px;
+            font-weight:600;
+            cursor:pointer;
+            transition:all 0.3s;
+            font-size:13px;
+        }
+        
+        #noticeModal .btn-primary{
+            background:linear-gradient(135deg,var(--purple-1),var(--purple-2));
+            color:#fff;
+        }
+        
+        #noticeModal .btn-primary:hover{
+            transform:translateY(-1px);
+            box-shadow:0 4px 12px rgba(110,64,245,0.3);
+        }
+        
+        #noticeModal .btn-secondary{
+            background:#f3f4f6;
+            color:#333;
+            border:1px solid #e5e7eb;
+        }
+        
+        #noticeModal .btn-secondary:hover{
+            background:#e5e7eb;
+        }
+    </style>
+</head>
+<body>
+    <header class="top">
+        <div class="wrap">
+            <div style="display:flex;align-items:center;justify-content:space-between;width:100%">
+                <div class="brand"><div class="logo">心</div><div style="margin-left:6px"><div style="font-weight:800">心语AI</div><div style="font-size:12px;color:var(--muted)">情感复合顾问</div></div></div>
+                <div style="display:flex;align-items:center;gap:18px">
+                    <nav class="links"><a href="#" data-scroll="hero">首页</a><a href="#" data-scroll="features">核心功能</a><a href="#" data-scroll="scenes">适用场景</a><a href="#" data-scroll="about">关于我们</a></nav>
+                    <div style="position:relative">
+                        <div class="avatar" id="avatarBtn">👤</div>
+                        <div id="avatarMenu" style="display:none;position:absolute;right:0;top:46px;background:#fff;border-radius:8px;box-shadow:0 10px 30px rgba(2,6,23,0.12);overflow:hidden;min-width:140px;z-index:50">
+                            <a href="#" id="logoutLink" style="display:block;padding:10px 12px;color:#111;text-decoration:none">退出登录</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section id="hero" class="hero">
+        <img src="/static/images/hero_blobs.svg" style="position:absolute;top:0;left:0;right:0;bottom:0;width:100%;height:100%;object-fit:cover;opacity:0.3;pointer-events:none" class="hero-background">
+        <div class="wrap">
+            <div class="hero-left">
+                <h1>情感复合顾问<br/><span style="font-size:28px;display:block;margin-top:6px">让AI成为您的情感陪伴</span></h1>
+                <p class="lead">共情式倾听 · 心理洞察 · 高情商话术 为您的情感修复提供专业、温暖的陪伴与指导</p>
+                <div class="cta"><button class="btn btn-start" id="startBtn">开始对话</button><button class="btn btn-more" id="moreBtn">了解更多</button></div>
+                <div class="stats">
+                    <div class="stat"><div class="num">10+</div><div class="label">用户学院</div></div>
+                    <div class="stat"><div class="num">24/7</div><div class="label">随时陪伴</div></div>
+                    <div class="stat"><div class="num">99%</div><div class="label">满意度</div></div>
+                </div>
+            </div>
+            <div class="hero-cards" aria-hidden="true">
+                <div class="small-card card-1"><div style="font-size:12px;color:var(--muted)">共情倾听</div></div>
+                <div class="small-card card-2"><div style="font-size:12px;color:var(--muted)">温暖陪伴</div></div>
+                <div class="small-card card-3"><div style="font-size:12px;color:var(--muted)">心理洞察</div></div>
+            </div>
+        </div>
+
+    </section>
+    <section id="features" class="section">
+        <div class="wrap">
+            <h2>核心功能</h2>
+            <p class="sub">专业的情感顾问服务，全面支持复杂情感需求</p>
+            <div class="features">                <div class="feature"><div class="feature-icon">💖</div><h4>共情式倾听</h4><p>深度理解情绪并提供温暖反馈，帮助用户梳理思路。</p></div>                <div class="feature"><div class="feature-icon">🔍</div><h4>心理洞察</h4><p>基于心理学模型，洞察情绪与行为模式。</p></div>                <div class="feature"><div class="feature-icon">💬</div><h4>高情商话术</h4><p>提供合适的话术建议，帮助修复与沟通。</p></div>                <div class="feature"><div class="feature-icon">🔒</div><h4>隐私保护</h4><p>严格的数据保护策略，确保信息安全。</p></div>
+            </div>
+            <h2 id="scenes" style="margin-top:44px;color:var(--purple-1);text-align:center">适用场景</h2>
+            <p class="sub">无论何时何地，心语AI都在您身边</p>
+            <div class="scenes">
+                <div class="scene" data-number="01"><div class="title">情感困扰</div><p>当您遇到情感问题，心语AI 提供专业的分析与建议。</p></div>
+                <div class="scene" data-number="02"><div class="title">复合指导</div><p>制定实用的复合策略与沟通建议，帮助重建关系。</p></div>
+                <div class="scene" data-number="03"><div class="title">情绪疏导</div><p>提供情绪调节方案，缓解压力与焦虑。</p></div>
+                <div class="scene" data-number="04"><div class="title">沟通技巧</div><p>提升表达与沟通能力，改善人际互动。</p></div>
+            </div>
+        </div>
+    </section>
+    <section id="about" class="about">
+        <div class="wrap">
+            <div class="left">
+                <h2 style="color:var(--purple-1)">关于我们</h2>
+                <p style="color:var(--muted);margin-top:8px">心语AI 是一个专业的情感咨询与陪伴平台，致力于通过人工智能技术为每一位用户提供温暖、专业的情感服务。</p>
+                <ul style="color:var(--muted);margin-top:12px">
+                    <li>基于心理学的专业分析</li>
+                    <li>7×24 小时可用的陪伴服务</li>
+                    <li>严格保护用户隐私与数据安全</li>
+                </ul>
+            </div>
+            <div class="right">
+                <div class="float-box"> <div style="font-weight:700">让每一次对话更有温度</div><div style="color:var(--muted);margin-top:8px">一次深度对话，带来更多理解与支持</div></div>
+            </div>
+        </div>
+    </section>
+    <div class="wrap">
+        <div class="contact">
+            <div class="pill"><div class="icon">✉️</div><div><div style="font-weight:700">邮箱</div><div style="color:var(--muted);font-size:13px">contact@heartspeakai.com</div></div></div>
+            <div class="pill"><div class="icon">💬</div><div><div style="font-weight:700">在线客服</div><div style="color:var(--muted);font-size:13px">点击右下开始对话</div></div></div>
+        </div>
+    </div>
+    <footer style="background:linear-gradient(135deg, #1f2937, #0f172a);color:#fff;padding:48px 0 24px">
+        <div class="wrap">
+            <div style="display:flex;gap:48px;align-items:flex-start;justify-content:space-between">
+                <div style="width:220px">
+                    <div style="font-weight:800;font-size:18px;margin-bottom:8px">心语AI</div>
+                    <div style="color:var(--muted);font-size:13px">专业的情感陪伴服务</div>
+                </div>
+                <div style="display:flex;gap:60px">
+                    <div>
+                        <div style="font-weight:700;margin-bottom:12px">快速链接</div>
+                        <div style="color:var(--muted);font-size:13px;line-height:1.6">首页 · 核心功能 · 关于我们</div>
+                    </div>
+                    <div>
+                        <div style="font-weight:700;margin-bottom:12px">法律信息</div>
+                        <div style="color:var(--muted);font-size:13px;line-height:1.6">隐私政策 · 使用条款</div>
+                    </div>
+                    <div>
+                        <div style="font-weight:700;margin-bottom:12px">联系我们</div>
+                        <div style="color:var(--muted);font-size:13px;line-height:1.6">邮箱：contact@heartspeakai.com</div>
+                        <div style="color:var(--muted);font-size:13px;line-height:1.6">在线客服：点击右下角</div>
+                    </div>
+                </div>
+            </div>
+            <div style="color:var(--muted);margin-top:32px;padding-top:24px;border-top:1px solid rgba(255,255,255,0.08);font-size:12px;display:flex;justify-content:space-between;align-items:center">
+                <div>© 2024 心语AI 保留所有权利</div>
+                <div>快速回到顶部</div>
+            </div>
+        </div>
+    </footer>
+    <div class="chat-fab" id="chatFab">🎮</div>
+    <div class="chat-popup" id="chatPopup" style="display:none">需要帮助吗？点击“开始对话”即可和AI交流。</div>
+    <div class="game-modal" id="gameModal">
+        <div class="game-modal-content">
+            <div class="game-modal-header">
+                <h2>心灵治愈游戏</h2>
+                <button class="game-modal-close" id="gameModalClose">✕</button>
+            </div>
+            <div class="game-modal-body">
+                <iframe id="gameFrame" src="/game"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <!-- 全屏聊天覆盖层 -->
+    <div id="chatOverlay" aria-hidden="true">
+        <div class="panel">
+            <div class="sidebar" id="chatSidebar">
+                <div class="sidebar-top">
+                    <div class="logo-wrap">
+                        <!-- 使用工作区 static 中的 logo 文件 -->
+                        <img id="xinyuLogo" src="/static/images/xinyu_logo.png" alt="心语" onerror="this.style.display='none'" />
+                        <div class="logo-text">心语</div>
+                    </div>
+                    <div class="sidebar-actions">
+                        <!-- collapsed 时显示的图标位于左侧 -->
+                        <button id="newConvoIcon" class="newConvoIcon" title="新建对话">新建对话</button>
+                        <button id="sidebarToggleBtn" class="btn-toggle" title="收起/展开">❯</button>
+                        <button id="newConvoBtn">新建对话</button>
+                    </div>
+                </div> 
+                <div class="convo-list" id="convoList" style="margin-top:12px"></div>
+                <div class="sidebar-footer">
+                    <button id="exitConvBtn" class="btn-exit">退出对话</button>
+                    <button id="sidebarLogoutBtn" class="btn-logout">退出登录</button>
+                </div>
+            </div>
+            <div class="main">
+                <button class="close-btn" id="closeChatOverlay"></button>
+                <div class="chat-box" id="chatBox">
+                    <div class="chat-header" id="chatHeader">
+                        <img src="/static/images/xinyu_logo.png" class="chat-header-logo" alt="心语" onerror="this.style.display='none'" />
+                        <div>
+                            <div style="font-weight:700">心语开始聊天</div>
+                            <div style="font-size:12px;color:#9aa6b2">智能对话助手</div>
+                        </div>
+                    </div>
+                    <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+                    <div class="center-empty" id="centerEmpty">
+                        <div style="width:120px;height:120px;border-radius:16px;background:linear-gradient(135deg,var(--purple-1),var(--purple-2));display:flex;align-items:center;justify-content:center;font-size:36px;color:#fff">
+                            <img src="/static/images/xinyu_logo.png" alt="心语" style="width:64px;height:64px;object-fit:contain;border-radius:12px" onerror="this.style.display='none'" />
+                        </div>
+                        <h2>快来和心语聊天吧</h2>
+                        <p>点击发送开始对话</p>
+                    </div>
+                    <div class="input-row" style="margin-top:12px">
+                        <input id="chatInput" placeholder="给心语发送消息" />
+                        <button id="voiceBtn" title="语音输入" aria-pressed="false" style="background:transparent;border:none;border-radius:999px;padding:8px 12px;color:#fff;cursor:pointer;margin-right:6px">🎤</button>
+                        <button id="sendChatBtn" style="background:linear-gradient(135deg,var(--purple-1),var(--purple-2));border:none;border-radius:999px;padding:10px 14px;color:#fff;cursor:pointer">发送</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Chat overlay JS: load conversations, load history, send messages
+        let _currentConvoId = null;
+
+        document.getElementById('closeChatOverlay').addEventListener('click', hideChatOverlay);
+        // 打开 overlay 时全屏展示 panel，并刷新 logo（避免缓存）
+        function showChatOverlay(){
+            const ov = document.getElementById('chatOverlay');
+            ov.style.display = 'flex'; ov.setAttribute('aria-hidden','false');
+            const panel = ov.querySelector('.panel'); panel.classList.add('fullscreen');
+            // 强制将 panel 设为固定铺满，覆盖任何优先级或缓存样式问题
+            try{
+                panel.style.position = 'fixed';
+                panel.style.top = '0'; panel.style.left = '0'; panel.style.right = '0'; panel.style.bottom = '0';
+                panel.style.margin = '0'; panel.style.borderRadius = '0'; panel.style.boxShadow = 'none'; panel.style.background = 'transparent';
+                panel.style.maxWidth = 'none'; panel.style.height = '100%';
+            }catch(e){}
+            // 移除页面顶部预留并禁止滚动，防止页面 header/padding 导致可见留白
+            try{
+                if(window && window.document){
+                    if(window._savedBodyPaddingTop === undefined) window._savedBodyPaddingTop = document.body.style.paddingTop || '';
+                    document.body.style.paddingTop = '0';
+                    document.documentElement.style.overflow = 'hidden';
+                    document.body.style.overflow = 'hidden';
+                }
+            }catch(e){}
+            // 隐藏顶部 header（避免固定白色 header 显示在 overlay 之下）
+            try{ const hdr = document.querySelector('header.top'); if(hdr){ if(window._savedHeaderDisplay === undefined) window._savedHeaderDisplay = hdr.style.display || ''; hdr.style.display = 'none'; } }catch(e){}
+            // 确保侧栏处于展开状态（从未登录-登录回到 overlay 情况）
+            try{ document.getElementById('chatSidebar').classList.remove('collapsed'); }catch(e){}
+            // 刷新 logo，避免浏览器缓存导致图片不更新
+            try{
+                const ts = Date.now();
+                const xl = document.getElementById('xinyuLogo'); if(xl) xl.src = '/static/images/xinyu_logo.png?ts=' + ts;
+                const ch = document.querySelector('.chat-header .chat-header-logo'); if(ch) ch.src = '/static/images/xinyu_logo.png?ts=' + ts;
+            }catch(e){}
+            // 新开 overlay 时确保引导 header 显示，并默认采用居中提示样式（不显示黑框）
+            try{ const cb = document.getElementById('chatBox'); if(cb){ cb.classList.remove('hide-intro'); cb.classList.add('centered'); cb.classList.remove('compact'); } }catch(e){}
+            loadConversations();
+            document.getElementById('chatMessages').innerHTML = '';
+            // 在 overlay 打开时展示中心 logo 与提示，确保 intro 状态被重置
+            try{ const ce=document.getElementById('centerEmpty'); if(ce){ ce.classList.remove('intro-hidden'); ce.style.display = 'flex'; } window._introHidden = false; }catch(e){}
+            // 初始为居中提示，不立刻 compact（等待用户发送）
+        }
+        function hideChatOverlay(){
+            const ov = document.getElementById('chatOverlay');
+            ov.style.display = 'none'; ov.setAttribute('aria-hidden','true');
+            try{ 
+                // 关闭语音识别（若处于识别中）
+                try{ if(typeof stopChatRecognition === 'function') stopChatRecognition(); }catch(e){}
+                const panel = ov.querySelector('.panel');
+                if(panel){ panel.classList.remove('fullscreen'); panel.classList.remove('compact-mode'); }
+                // 恢复 chat-box 初始样式
+                try{ makeChatExpanded(); }catch(e){}
+                // 恢复侧边栏定位样式（以防之前被设置为 fixed）
+                try{ const sb = document.getElementById('chatSidebar'); if(sb){ sb.style.position = ''; sb.style.left = ''; sb.style.top = ''; sb.style.bottom = ''; } }catch(e){}
+                // 恢复 body padding-top 与滚动行为
+                try{ if(window && window.document){ if(window._savedBodyPaddingTop !== undefined){ document.body.style.paddingTop = window._savedBodyPaddingTop; window._savedBodyPaddingTop = undefined; } document.documentElement.style.overflow = ''; document.body.style.overflow = ''; } }catch(e){}
+                // 恢复顶部 header 的显示样式
+                try{ const hdr = document.querySelector('header.top'); if(hdr){ if(window._savedHeaderDisplay !== undefined){ hdr.style.display = window._savedHeaderDisplay; window._savedHeaderDisplay = undefined; } else { hdr.style.display = ''; } } }catch(e){}
+            }catch(e){}
+        }
+        document.getElementById('newConvoBtn').addEventListener('click', async ()=>{
+            try{
+                const res = await fetch('/api/conversations/new', {method:'POST'}).then(r=>r.json());
+                if(res && res.success){
+                    _currentConvoId = res.conversation_id;
+                    // reload and auto-select the newly created conversation
+                    loadConversations();
+                    setTimeout(()=>{
+                        const el = document.querySelector(`.convo-item[data-cid="${_currentConvoId}"]`);
+                        if(el){ el.click(); }
+                    }, 120);
+                    document.getElementById('chatMessages').innerHTML = '';
+                    try{ 
+                        const ce=document.getElementById('centerEmpty'); 
+                        if(ce){ 
+                            ce.classList.remove('intro-hidden'); 
+                            ce.style.display = 'flex'; 
+                            // 重置状态标志
+                            window._introHidden = false;
+                        } 
+                    }catch(e){}
+                }
+            }catch(e){ console.warn(e); }
+        });
+
+        // 侧边栏折叠/展开
+        const sidebar = document.getElementById('chatSidebar');
+        // 交由 CSS 控制元素显示/隐藏以便支持平滑过渡（不再通过 JS 直接设置 display）
+        // （保留 hook：如需强制隐藏可改用 aria-hidden）
+        // 更可靠的侧边栏切换函数：使用 inline 样式确保视觉和交互生效
+        function toggleSidebar(){
+            const btn = document.getElementById('sidebarToggleBtn');
+            const small = document.getElementById('newConvoIcon');
+            const fullBtn = document.getElementById('newConvoBtn');
+            const convoList = document.getElementById('convoList');
+            sidebar.classList.toggle('collapsed');
+            const collapsed = sidebar.classList.contains('collapsed');
+            // 文字切换并更新无障碍属性（其余由 CSS 过渡处理）
+            if(btn) btn.textContent = collapsed ? '❯' : '❮';
+            try{ if(sidebar) sidebar.setAttribute('aria-collapsed', collapsed ? 'true' : 'false'); }catch(e){}
+            // 强制设置 inline 宽度及透明背景以覆盖其他样式（不再控制子元素 display）
+            if(collapsed){
+                sidebar.style.position = 'fixed';
+                sidebar.style.left = '0'; sidebar.style.top = '0'; sidebar.style.bottom = '0';
+                // 让 CSS 控制宽度与内边距（避免 JS 强制值与样式冲突），但确保溢出可见并锚定左侧
+                sidebar.style.width = ''; sidebar.style.padding = ''; sidebar.style.overflow = 'visible';
+                sidebar.style.background = 'transparent'; sidebar.style.borderRight = 'none'; sidebar.style.boxShadow = 'none';
+                // 按钮高亮以便在透明背景上可见
+                if(btn){ btn.style.background = 'linear-gradient(135deg,var(--purple-1),var(--purple-2))'; btn.style.color = '#fff'; btn.style.boxShadow = '0 8px 20px rgba(110,64,245,0.14)'; }
+                // 立即校正折叠宽度（避免在小视口时图标被裁切）
+                try{ if(typeof adjustCollapsedWidth === 'function') adjustCollapsedWidth(); }catch(e){}
+                // 测量宽度并设置 main 的左内边距，同时在需要时让侧栏宽度扩展以容纳文字（给浏览器一点时间进行布局）
+                setTimeout(()=>{
+                    try{
+                        // 再次校正基本折叠宽度
+                        if(typeof adjustCollapsedWidth === 'function') adjustCollapsedWidth();
+                        const main = document.querySelector('#chatOverlay .panel.fullscreen .main');
+                        const contentW = Math.ceil(sidebar.scrollWidth || sidebar.getBoundingClientRect().width || 0);
+                        const minW = parseInt(getComputedStyle(document.documentElement).getPropertyValue('--sidebar-collapsed-width')) || 64;
+                        const maxAllowed = Math.min(220, Math.floor(window.innerWidth * 0.6));
+                        const desiredW = Math.max(minW, Math.min(maxAllowed, Math.max(contentW + 12, minW)));
+                        sidebar.style.width = desiredW + 'px';
+                        if(main) main.style.paddingLeft = (desiredW + 16) + 'px';
+                    }catch(e){ }
+                }, 80);
+            }else{
+                sidebar.style.position = 'relative'; sidebar.style.left = ''; sidebar.style.top = ''; sidebar.style.bottom = '';
+                sidebar.style.width = ''; sidebar.style.padding = ''; sidebar.style.overflow = '';
+                sidebar.style.background = ''; sidebar.style.borderRight = ''; sidebar.style.boxShadow = '';
+                if(btn){ btn.style.background = ''; btn.style.color = '#9aa6b2'; btn.style.boxShadow = ''; }
+                // 展开时清除 main 的左内边距样式
+                try{ const main = document.querySelector('#chatOverlay .panel.fullscreen .main'); if(main) main.style.paddingLeft = ''; }catch(e){}
+            }
+        }
+        document.getElementById('sidebarToggleBtn').addEventListener('click', ()=>{ toggleSidebar(); });
+        // 动态调整折叠宽度以适配窄屏（防止超出）
+        function adjustCollapsedWidth(){
+            try{
+                const minW = 48, maxW = 64;
+                // 使用 viewport 宽度的 8% 作为参考，确保小屏也能显示图标
+                const prefer = Math.floor(window.innerWidth * 0.08);
+                const w = Math.max(minW, Math.min(maxW, prefer));
+                document.documentElement.style.setProperty('--sidebar-collapsed-width', w + 'px');
+            }catch(e){ }
+        }
+        window.addEventListener('resize', adjustCollapsedWidth);
+        // 首次运行一次
+        adjustCollapsedWidth();
+        // collapsed 时显示小图标新建按钮
+        document.getElementById('newConvoIcon').addEventListener('click', async ()=>{ document.getElementById('newConvoBtn').click(); });
+        // 底部按钮
+        document.getElementById('exitConvBtn').addEventListener('click', ()=>{ _currentConvoId = null; document.getElementById('chatMessages').innerHTML = ''; try{ const ce=document.getElementById('centerEmpty'); if(ce) ce.style.display='none'; }catch(e){} hideChatOverlay(); });
+        document.getElementById('sidebarLogoutBtn').addEventListener('click', (e)=>{ e.preventDefault(); try{ stopAllAudio(); }catch(err){}; window.location.href='/logout'; });
+        function formatTime(ts){
+            if(!ts) return '';
+            try{
+                const d = new Date(ts);
+                const now = new Date();
+                const diff = Math.floor((now - d) / 1000);
+                if(diff < 10) return '刚刚';
+                if(diff < 60) return diff + ' 秒前';
+                if(diff < 3600){ const m = Math.floor(diff/60); return m + ' 分钟前'; }
+                // same day
+                const isToday = d.toDateString() === now.toDateString();
+                const yesterday = new Date(now); yesterday.setDate(now.getDate()-1);
+                const isYesterday = d.toDateString() === yesterday.toDateString();
+                const hhmm = `${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`;
+                if(isToday) return '今天 ' + hhmm;
+                if(isYesterday) return '昨天 ' + hhmm;
+                // older: show date
+                return `${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${hhmm}`;
+            }catch(e){ return ts; }
+        }
+        function truncateText(s, n=60){ if(!s) return ''; return s.length>n ? s.slice(0,n-1)+'…' : s; }
+
+        function loadConversations(){
+            fetch('/api/conversations').then(r=>r.json()).then(d=>{
+                const list = document.getElementById('convoList');
+                list.innerHTML = '';
+                if(d && d.success && Array.isArray(d.conversations) && d.conversations.length){
+                    d.conversations.forEach(c=>{
+                        const el = document.createElement('div');
+                        el.className = 'convo-item';
+                        el.dataset.cid = c.conversation_id;
+                        const title = (c.title && c.title.trim()) ? c.title.trim() : (c.last_query || c.last_response || '新对话');
+                        const preview = truncateText(c.last_query || c.last_response || '', 60);
+                        el.innerHTML = `
+                            <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                                <div style="flex:1">
+                                    <div style="font-weight:700;color:var(--muted);font-size:13px">${truncateText(title, 36)}</div>
+                                    <div style="font-size:13px;color:#9aa6b2;margin-top:6px">${preview}</div>
+                                </div>
+                                <div style="display:flex;flex-direction:column;align-items:flex-end;gap:6px">
+                                    <div class="time">${formatTime(c.last_time)}</div>
+                                    <div style="display:flex;gap:6px">
+                                        <button class="rename-btn" title="重命名" style="background:transparent;border:none;color:#9aa6b2;cursor:pointer">✎</button>
+                                        <button class="delete-btn" title="删除" style="background:transparent;border:none;color:#9aa6b2;cursor:pointer">🗑</button>
+                                    </div>
+                                </div>
+                            </div>`;
+
+                        el.addEventListener('click', (ev)=>{
+                            // 点击条目但避免触发在重命名/删除按钮时
+                            if(ev.target.closest('.rename-btn') || ev.target.closest('.delete-btn')) return;
+                            document.querySelectorAll('.convo-item').forEach(x=>x.classList.remove('selected'));
+                            el.classList.add('selected');
+                            _currentConvoId = c.conversation_id;
+                            loadHistory(c.conversation_id);
+                        });
+
+                        // 重命名
+                        el.querySelector('.rename-btn').addEventListener('click', (ev)=>{
+                            ev.stopPropagation();
+                            const newTitle = prompt('为会话输入新的名称（为空则取消）', (c.title || ''));
+                            if(newTitle === null) return;
+                            const payload = {conversation_id: c.conversation_id, title: newTitle.trim()};
+                            fetch('/api/conversations/rename', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(payload)}).then(r=>r.json()).then(res=>{
+                                if(res && res.success){ loadConversations(); }
+                                else{ alert('重命名失败: '+(res && res.error || '网络错误')); }
+                            }).catch(()=>{ alert('重命名失败：网络错误'); });
+                        });
+
+                        // 删除
+                        el.querySelector('.delete-btn').addEventListener('click', (ev)=>{
+                            ev.stopPropagation();
+                            if(!confirm('确定要删除该会话及其历史吗？此操作不可撤销。')) return;
+                            fetch('/api/conversations/delete', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({conversation_id: c.conversation_id})}).then(r=>r.json()).then(res=>{
+                                if(res && res.success){
+                                    if(_currentConvoId === c.conversation_id){ _currentConvoId = null; document.getElementById('chatMessages').innerHTML = ''; document.getElementById('centerEmpty').style.display = 'flex'; }
+                                    // 如果后端返回备份已保存，展示撤销提示
+                                    if(res.backup_saved){
+                                        showOverlayToast('已删除，会话已备份', c.conversation_id);
+                                    }
+                                    loadConversations();
+                                } else { alert('删除失败: '+(res && res.error || '网络错误')); }
+                            }).catch(()=>{ alert('删除失败：网络错误'); });
+                        });
+
+                        list.appendChild(el);
+                    });
+                    // 如果当前有选中会话，尝试恢复它的选中样式
+                    if(_currentConvoId){
+                        setTimeout(()=>{
+                            const sel = document.querySelector(`.convo-item[data-cid="${_currentConvoId}"]`);
+                            if(sel){ sel.classList.add('selected'); }
+                        }, 60);
+                    }
+                } else {
+                    list.innerHTML = '<div style="color:#9aa6b2;padding:12px">没有历史对话</div>';
+                }
+            }).catch(()=>{ document.getElementById('convoList').innerHTML = '<div style="color:#9aa6b2;padding:12px">无法加载对话</div>'; });
+        }
+
+        function maybeHideIntro(){
+            try{
+                const aiMsg = document.querySelector('#chatMessages .msg-ai');
+                if(aiMsg){ document.getElementById('chatBox').classList.add('hide-intro'); }
+            }catch(e){ }
+        }
+
+        function loadHistory(conversation_id){
+            _currentConvoId = conversation_id;
+            document.getElementById('chatMessages').innerHTML = '';
+            document.getElementById('centerEmpty').style.display = 'none';
+            
+            // 切换页面模式：从 centered 切换到 compact（底部对话框模式）
+            const panel = document.querySelector('.panel');
+            if(panel){
+                panel.classList.remove('centered');
+                panel.classList.add('compact-mode');
+                const chatBox = document.querySelector('.chat-box');
+                if(chatBox){
+                    chatBox.classList.remove('centered');
+                    chatBox.classList.add('compact');
+                }
+            }
+            
+            fetch('/api/history?conversation_id='+encodeURIComponent(conversation_id)).then(r=>r.json()).then(d=>{
+                if(d && d.success){
+                    const msgs = d.history || [];
+                    const container = document.getElementById('chatMessages');
+                    container.innerHTML = '';
+                    msgs.forEach(m=>{
+                        if(m.query){ const userEl = document.createElement('div'); userEl.className = 'msg-user'; userEl.textContent = m.query; container.appendChild(userEl); }
+                        if(m.response){ const aiEl = document.createElement('div'); aiEl.className = 'msg-ai'; aiEl.textContent = m.response; container.appendChild(aiEl); }
+                    });
+                    // 立即滚动一次
+                    container.scrollTop = container.scrollHeight;
+                    // 使用 setTimeout 确保 DOM 完全渲染后再滚动
+                    setTimeout(()=>{
+                        container.scrollTop = container.scrollHeight;
+                    }, 50);
+                    // 如果存在 AI 回复，隐藏引导 header
+                    maybeHideIntro();
+                } else {
+                    document.getElementById('chatMessages').innerHTML = '<div style="color:#9aa6b2;padding:12px">加载历史失败</div>';
+                }
+            }).catch(()=>{ document.getElementById('chatMessages').innerHTML = '<div style="color:#9aa6b2;padding:12px">加载历史失败</div>'; });
+        }
+
+        function showOverlayToast(text, convId){
+            const t = document.getElementById('overlayToast');
+            const txt = document.getElementById('overlayToastText');
+            const btn = document.getElementById('overlayUndoBtn');
+            txt.textContent = text;
+            t.style.display = 'block';
+            btn.onclick = (e)=>{ e.preventDefault(); restoreConversation(convId); };
+            // auto hide after 8s
+            setTimeout(()=>{ t.style.display = 'none'; }, 8000);
+        }
+        function hideOverlayToast(){ document.getElementById('overlayToast').style.display = 'none'; }
+
+        async function restoreConversation(convId){
+            try{
+                const res = await fetch('/api/conversations/restore', {method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify({conversation_id: convId})}).then(r=>r.json());
+                if(res && res.success){
+                    loadConversations();
+                    if(res.restored){ setTimeout(()=>{ const el = document.querySelector(`.convo-item[data-cid="${convId}"]`); if(el) el.click(); }, 120); }
+                    hideOverlayToast();
+                } else {
+                    alert('恢复失败: '+(res && res.error || '网络错误'));
+                }
+            }catch(e){ alert('恢复失败: 网络错误'); }
+        }
+
+        document.getElementById('sendChatBtn').addEventListener('click', async ()=>{
+            const qInput = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('sendChatBtn');
+            const q = qInput.value.trim();
+            if(!q) return;
+            // ensure we have a conversation id
+            if(!_currentConvoId){
+                try{
+                    const newRes = await fetch('/api/conversations/new', {method:'POST'}).then(r=>r.json());
+                    if(newRes && newRes.success){ _currentConvoId = newRes.conversation_id; loadConversations(); }
+                }catch(e){ alert('创建会话失败，请稍后重试'); return; }
+            }
+            const cid = _currentConvoId;
+
+            const c = document.getElementById('chatMessages');
+            const center = document.getElementById('centerEmpty');
+            const cb = document.getElementById('chatBox');
+            
+            // 隐藏 centerEmpty 引导面板（无论当前是什么模式）
+            try{
+                if(center && !window._introHidden){
+                    window._introHidden = true;
+                    center.classList.add('intro-hidden');
+                    center.addEventListener('transitionend', function(){ try{ center.style.display = 'none'; }catch(e){} }, {once:true});
+                    // 添加备用超时确保隐藏（防止过渡未完成）
+                    setTimeout(()=>{ try{ if(center && center.style.display !== 'none') center.style.display = 'none'; }catch(e){} }, 600);
+                }
+            }catch(e){console.warn(e)}
+            
+            // 如果处于居中提示状态，切换到 compact（靠底部并铺满右侧）
+            try{
+                if(cb && cb.classList.contains('centered')){
+                    // 在淡出动画开始后稍微延迟切换为 compact，使下移动画更自然
+                    setTimeout(()=>{ try{ cb.classList.remove('centered'); cb.classList.add('hide-intro'); makeChatCompact(); }catch(e){} }, 220);
+                }
+            }catch(e){console.warn(e)}
+            
+            // append user message
+            const userEl = document.createElement('div'); userEl.className='msg-user'; userEl.textContent = q; c.appendChild(userEl);
+            qInput.value = '';
+            c.scrollTop = c.scrollHeight;
+
+            // disable input/button and show loading placeholder
+            sendBtn.disabled = true; qInput.disabled = true; sendBtn.style.opacity = 0.6;
+            const aiLoading = document.createElement('div'); aiLoading.className = 'msg-ai loading'; aiLoading.innerHTML = '<span class="typing-dots"><i>.</i><i>.</i><i>.</i></span>';
+            c.appendChild(aiLoading); c.scrollTop = c.scrollHeight;
+
+            try{
+                const res = await fetch('/api/chat', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({query:q, conversation_id:cid})}).then(r=>r.json());
+                if(res && res.success){
+                    aiLoading.classList.remove('loading'); aiLoading.textContent = res.response || '';
+                    // reload conversations to update last_time/preview
+                    loadConversations();
+                    // 当第一条 AI 回复出现后，隐藏 header 等引导部件
+                    maybeHideIntro();
+                } else {
+                    aiLoading.classList.remove('loading'); aiLoading.textContent = '发送失败: '+(res && res.error ? res.error : '网络错误');
+                }
+            }catch(e){
+                aiLoading.classList.remove('loading'); aiLoading.textContent = '发送失败: 网络错误';
+            }finally{
+                sendBtn.disabled = false; qInput.disabled = false; sendBtn.style.opacity = 1; c.scrollTop = c.scrollHeight;
+            }
+        });
+
+        // 快捷回车发送
+        document.getElementById('chatInput').addEventListener('keydown', (e)=>{ if(e.key==='Enter'){ e.preventDefault(); document.getElementById('sendChatBtn').click(); } });
+
+        // 语音输入支持（如果页面中已有全局实现则优先调用）
+        let chatRecognition = null; let chatRecognizing = false;
+        function supportsSpeechRecognitionChat(){ return !!(window.SpeechRecognition || window.webkitSpeechRecognition); }
+        function toggleChatRecognition(){
+            // 优先使用全局 toggleRecognition（若上层已实现）
+            if(typeof window.toggleRecognition === 'function'){ try{ window.toggleRecognition(); return; }catch(e){} }
+            if(!supportsSpeechRecognitionChat()){ alert('当前浏览器不支持 SpeechRecognition。建议使用 Chrome/Edge。'); return; }
+            if(chatRecognizing) stopChatRecognition(); else startChatRecognition();
+        }
+        function startChatRecognition(){
+            if(!supportsSpeechRecognitionChat()) return; const SR = window.SpeechRecognition || window.webkitSpeechRecognition; chatRecognition = new SR(); chatRecognition.lang='zh-CN'; chatRecognition.interimResults=false; chatRecognition.maxAlternatives=1;
+            chatRecognition.onstart = ()=>{ chatRecognizing=true; const vb=document.getElementById('voiceBtn'); if(vb){ vb.classList.add('active'); vb.setAttribute('aria-pressed','true'); } };
+            chatRecognition.onresult = (evt)=>{ try{ const text = evt.results[0][0].transcript || ''; const input = document.getElementById('chatInput'); if(input){ input.value = text; input.focus(); try{ input.setSelectionRange(input.value.length || 0, input.value.length || 0); }catch(e){} } // 识别结果已填入输入框，由用户手动点击发送
+            }catch(e){ console.warn(e); } };
+            chatRecognition.onerror = (e)=>{ console.warn('Recognition error', e); };
+            chatRecognition.onend = ()=>{ chatRecognizing=false; const vb=document.getElementById('voiceBtn'); if(vb){ vb.classList.remove('active'); vb.setAttribute('aria-pressed','false'); } };
+            try{ chatRecognition.start(); }catch(e){ console.warn('startRecognition failed', e); }
+        }
+        function stopChatRecognition(){ if(!chatRecognition) return; try{ chatRecognition.stop(); }catch(e){} chatRecognizing=false; const vb=document.getElementById('voiceBtn'); if(vb){ vb.classList.remove('active'); vb.setAttribute('aria-pressed','false'); } }
+        document.getElementById('voiceBtn').addEventListener('click', (e)=>{ e.preventDefault(); toggleChatRecognition(); });
+
+        // 聊天框 初始为大 (居中)。当用户点击/聚焦输入框后，收缩为与侧边栏外的可用宽度一致并靠近底部显示。
+        function recomputeCompactWidth(){
+            try{
+                const chatBox = document.getElementById('chatBox');
+                const sidebar = document.getElementById('chatSidebar');
+                const panel = document.querySelector('#chatOverlay .panel');
+                if(!chatBox || !sidebar || !panel) return;
+                const sideW = sidebar.offsetWidth || 320;
+                const pad = 72; // 预留间距
+                const avail = Math.max(420, panel.clientWidth - sideW - pad);
+                // 设置为精确宽度，确保铺满侧边栏之外的区域
+                chatBox.style.maxWidth = 'none';
+                chatBox.style.width = avail + 'px';
+            }catch(e){console.warn(e)}
+        }
+
+        function makeChatCompact(){
+            try{
+                const chatBox = document.getElementById('chatBox');
+                const panel = document.querySelector('#chatOverlay .panel');
+                if(!chatBox) return;
+                // 开启 compact 模式：panel 会靠底部排列，chat-box 铺满剩余可用区
+                if(panel) panel.classList.add('compact-mode');
+                chatBox.classList.add('compact');
+                recomputeCompactWidth();
+                // 辅助：清理外部 margin，使其靠底部
+                chatBox.style.marginTop = '0';
+                chatBox.style.marginBottom = '36px';
+            }catch(e){console.warn(e)}
+        }
+
+        function makeChatExpanded(){
+            try{
+                const chatBox = document.getElementById('chatBox');
+                const panel = document.querySelector('#chatOverlay .panel');
+                if(!chatBox) return;
+                // 关闭 compact 模式，恢复默认居中展示
+                if(panel) panel.classList.remove('compact-mode');
+                chatBox.classList.remove('compact');
+                chatBox.style.maxWidth = '';
+                chatBox.style.width = '';
+                chatBox.style.marginTop = '';
+                chatBox.style.marginBottom = '';
+            }catch(e){console.warn(e)}
+        }
+
+        // 点击 chatBox 时只聚焦输入，但不触发收缩（只在发送时收缩）
+        try{
+            const chatBoxEl = document.getElementById('chatBox');
+            if(chatBoxEl){
+                chatBoxEl.addEventListener('click', (e)=>{
+                    try{ document.getElementById('chatInput').focus(); }catch(e){}
+                });
+            }
+            // 在窗口缩放时，若处于 compact-mode，重新计算宽度
+            window.addEventListener('resize', ()=>{ const panel = document.querySelector('#chatOverlay .panel'); if(panel && panel.classList.contains('compact-mode')) recomputeCompactWidth(); });
+        }catch(e){console.warn(e)}
+    </script>
+    <script>
+        // 停止所有正在播放的语音（包括Audio和speechSynthesis）
+        function stopAllAudio() {
+            try {
+                // 停止HTML Audio元素
+                if (window.currentAudio) {
+                    try {
+                        window.currentAudio.pause();
+                        window.currentAudio.src = '';
+                        window.currentAudio = null;
+                    } catch (e) {
+                        console.warn('停止Audio失败', e);
+                    }
+                }
+                // 停止浏览器TTS
+                if (window.speechSynthesis) {
+                    try {
+                        window.speechSynthesis.cancel();
+                    } catch (e) {
+                        console.warn('停止speechSynthesis失败', e);
+                    }
+                }
+            } catch (e) {
+                console.warn('停止音频时出错', e);
+            }
+        }
+        // 页面加载时立即停止所有语音（确保从聊天页切换过来时语音立即停止）
+        stopAllAudio();
+        // 开始对话跳转：先检查登录状态
+        // 如果未登录，显示弹窗提示；如果已登录，跳转到聊天页面
+        document.getElementById('startBtn').addEventListener('click', ()=>{
+            fetch('/api/whoami').then(r=>r.json()).then(d=>{
+                if(d && d.logged_in){
+                    // 已登录，直接在首页打开聊天覆盖层并加载会话列表
+                    showChatOverlay();
+                } else {
+                    // 未登录：记录期望的登录后动作（回到 overlay），并显示提示弹窗
+                    try{ localStorage.setItem('afterLoginAction', 'showOverlay'); }catch(e){}
+                    showNoticeModal('请登录后使用心语AI进行对话。');
+                }
+            }).catch(()=>{ 
+                // 网络错误，显示提示
+                showNoticeModal('网络连接错误，请稍后重试。');
+            });
+        });
+        // 了解更多：平滑滚动到核心功能（考虑固定 header 高度）
+        document.getElementById('moreBtn').addEventListener('click', (e)=>{
+            try{
+                e.preventDefault();
+                const target = document.getElementById('features');
+                if(!target) return;
+                const hdr = document.querySelector('header.top');
+                const offset = hdr ? hdr.offsetHeight : (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 64);
+                const top = target.getBoundingClientRect().top + window.pageYOffset - offset - 12;
+                window.scrollTo({ top, behavior: 'smooth' });
+            }catch(e){ console.warn(e); }
+        });
+        // 页面顶部导航带 data-scroll 的链接也支持同样的平滑滚动
+        document.querySelectorAll('a[data-scroll]').forEach(a=>{
+            a.addEventListener('click', (e)=>{
+                try{
+                    e.preventDefault();
+                    const id = a.getAttribute('data-scroll');
+                    const el = document.getElementById(id);
+                    if(!el) return;
+                    const hdr = document.querySelector('header.top');
+                    const offset = hdr ? hdr.offsetHeight : (parseInt(getComputedStyle(document.documentElement).getPropertyValue('--header-height')) || 64);
+                    const top = el.getBoundingClientRect().top + window.pageYOffset - offset - 12;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }catch(err){ console.warn(err); }
+            });
+        });
+        // 头像菜单元素
+        const avatarBtnEl = document.getElementById('avatarBtn');
+        const avatarMenu = document.getElementById('avatarMenu');
+        const logoutLink = document.getElementById('logoutLink');
+        // 颜色调色板（若 voices 数量很多，会循环使用）
+        const palette = ['#6e40f5','#8c5cff','#7c3aed','#5b21b6','#9f7aea','#6d28d9'];
+        // 服务器端音色支持已移除；保留配色函数以支持本地保存的配色
+        // 应用颜色到 CSS 变量（主要更换 --purple-1/--purple-2）
+        function applyAccent(color){
+            try{
+                const el = document.documentElement;
+                el.style.setProperty('--purple-1', color);
+                // 淡一点作为第二色
+                el.style.setProperty('--purple-2', shadeColor(color,18));
+            }catch(e){console.warn(e)}
+        }
+        // 简单色值变亮/变暗函数（percent 0-100 正为变亮）
+        function shadeColor(color, percent){
+            // color '#rrggbb'
+            const num = parseInt(color.slice(1),16), amt = Math.round(2.55*percent);
+            const R = (num>>16)+amt;
+            const G = (num>>8 & 0x00FF)+amt;
+            const B = (num & 0x0000FF)+amt;
+            return '#'+(0x1000000 + (clamp(R)*0x10000) + (clamp(G)*0x100) + clamp(B)).toString(16).slice(1);
+        }
+        function clamp(v){ return Math.max(0, Math.min(255, v)); }
+        // 设置功能已移除
+        // 头像点击：如果未登录显示登录弹窗，否则显示菜单（含退出）
+        avatarBtnEl.addEventListener('click', (e)=>{
+            e.stopPropagation();
+            fetch('/api/whoami').then(r=>r.json()).then(d=>{
+                if(d && d.logged_in){
+                    avatarMenu.style.display = avatarMenu.style.display==='block' ? 'none' : 'block';
+                } else {
+                    openLoginModal();
+                }
+            }).catch(()=>{ window.location.href = '/login'; });
+        });
+        // [前端修改点8] 顶部“退出登录”点击时，先中断语音再发起登出请求
+        logoutLink.addEventListener('click', (e)=>{
+            e.preventDefault();
+            try { stopAllAudio(); } catch (err) { console.warn('stopAllAudio before landing logout error', err); }
+            fetch('/logout')
+                .then(()=>window.location.reload())
+                .catch(()=>window.location.href='/login');
+        });
+        document.addEventListener('click', ()=>{ avatarMenu.style.display='none'; });
+        // 聊天浮窗切换 - 可拖拽、自动吸附、自动隐藏
+        const fab = document.getElementById('chatFab');
+        const popup = document.getElementById('chatPopup');
+        
+        let fabDragging = false;
+        let fabStartX = 0, fabStartY = 0;
+        let fabStartLeft = 0, fabStartTop = 0;
+        let fabHideTimer = null;
+        let fabCurrentLeft = window.innerWidth - 18 - 56; // 初始右边位置
+        let fabCurrentTop = window.innerHeight - 18 - 56; // 初始底部位置
+        
+        function startFabDrag(e) {
+            fabDragging = true;
+            fab.classList.add('dragging');
+            
+            if (e.type.startsWith('touch')) {
+                fabStartX = e.touches[0].clientX;
+                fabStartY = e.touches[0].clientY;
+            } else {
+                fabStartX = e.clientX;
+                fabStartY = e.clientY;
+            }
+            
+            fabStartLeft = fabCurrentLeft;
+            fabStartTop = fabCurrentTop;
+            clearTimeout(fabHideTimer);
+        }
+        
+        function dragFab(e) {
+            if (!fabDragging) return;
+            
+            let currentX, currentY;
+            if (e.type.startsWith('touch')) {
+                currentX = e.touches[0].clientX;
+                currentY = e.touches[0].clientY;
+            } else {
+                currentX = e.clientX;
+                currentY = e.clientY;
+            }
+            
+            let deltaX = currentX - fabStartX;
+            let deltaY = currentY - fabStartY;
+            
+            let newLeft = fabStartLeft + deltaX;
+            let newTop = fabStartTop + deltaY;
+            
+            // 限制上下边界（不能到上下边框）
+            const fabSize = 56;
+            const padding = 18;
+            const minTop = padding;
+            const maxTop = window.innerHeight - fabSize - padding;
+            
+            if (newTop < minTop) newTop = minTop;
+            if (newTop > maxTop) newTop = maxTop;
+            
+            // 更新当前位置
+            fabCurrentLeft = newLeft;
+            fabCurrentTop = newTop;
+            
+            // 使用 left 和 top 定位，而不是 right 和 bottom
+            fab.style.right = 'auto';
+            fab.style.bottom = 'auto';
+            fab.style.left = newLeft + 'px';
+            fab.style.top = newTop + 'px';
+            fab.classList.remove('hidden-half');
+        }
+        
+        function endFabDrag(e) {
+            if (!fabDragging) return;
+            fabDragging = false;
+            fab.classList.remove('dragging');
+            
+            // 边界吸附逻辑 - 只吸附到左右边界，不吸附上下
+            const fabSize = 56;
+            const padding = 18;
+            const screenWidth = window.innerWidth;
+            const midpoint = screenWidth / 2;
+            
+            let finalLeft = fabCurrentLeft;
+            
+            // 如果在屏幕中间，吸附到最近的边界（左或右）
+            if (fabCurrentLeft + fabSize / 2 > midpoint) {
+                // 吸附到右边
+                finalLeft = screenWidth - fabSize - padding;
+                fab.style.left = finalLeft + 'px';
+            } else {
+                // 吸附到左边
+                finalLeft = padding;
+                fab.style.left = finalLeft + 'px';
+            }
+            
+            fabCurrentLeft = finalLeft;
+            
+            // 3秒后自动隐藏一半
+            clearTimeout(fabHideTimer);
+            fabHideTimer = setTimeout(() => {
+                hideFabHalf();
+            }, 3000);
+        }
+        
+        function hideFabHalf() {
+            fab.classList.add('hidden-half');
+            const fabSize = 56;
+            const hideOffset = fabSize / 2;
+            
+            if (fabCurrentLeft < window.innerWidth / 2) {
+                // 在左边，隐藏到左边外
+                fab.style.left = (-hideOffset) + 'px';
+            } else {
+                // 在右边，隐藏到右边外
+                fab.style.left = (window.innerWidth - hideOffset) + 'px';
+            }
+        }
+        
+        function showFab() {
+            fab.classList.remove('hidden-half');
+            const fabSize = 56;
+            const padding = 18;
+            
+            if (fabCurrentLeft < window.innerWidth / 2) {
+                // 在左边
+                fab.style.left = padding + 'px';
+            } else {
+                // 在右边
+                fab.style.left = (window.innerWidth - fabSize - padding) + 'px';
+            }
+            
+            // 清除自动隐藏定时器，在离开后重新开始
+        }
+        
+        // 事件监听器
+        fab.addEventListener('mousedown', startFabDrag);
+        fab.addEventListener('touchstart', startFabDrag, {passive: false});
+        
+        document.addEventListener('mousemove', dragFab);
+        document.addEventListener('touchmove', dragFab, {passive: false});
+        
+        document.addEventListener('mouseup', endFabDrag);
+        document.addEventListener('touchend', endFabDrag);
+        
+        // 鼠标悬停时显示
+        fab.addEventListener('mouseenter', () => {
+            clearTimeout(fabHideTimer);
+            showFab();
+        });
+        
+        fab.addEventListener('mouseleave', () => {
+            if (!fabDragging) {
+                clearTimeout(fabHideTimer);
+                fabHideTimer = setTimeout(() => {
+                    hideFabHalf();
+                }, 3000);
+            }
+        });
+        
+        // 点击打开游戏模态框
+        fab.addEventListener('click', (e) => {
+            if (!fabDragging) {
+                const gameModal = document.getElementById('gameModal');
+                if (gameModal) {
+                    gameModal.style.display = 'flex';
+                }
+            }
+        });
+        
+        // 关闭游戏模态框
+        const gameModalClose = document.getElementById('gameModalClose');
+        if (gameModalClose) {
+            gameModalClose.addEventListener('click', () => {
+                const gameModal = document.getElementById('gameModal');
+                if (gameModal) {
+                    gameModal.style.display = 'none';
+                }
+            });
+        }
+        
+        // 点击模态框背景关闭
+        const gameModal = document.getElementById('gameModal');
+        if (gameModal) {
+            gameModal.addEventListener('click', (e) => {
+                if (e.target.id === 'gameModal') {
+                    gameModal.style.display = 'none';
+                }
+            });
+        }
+        // 页面初始时应用已保存的配色（若有）
+        (function initSaved(){
+            try{
+                const savedAccent = localStorage.getItem('ai_accent');
+                if(savedAccent){ applyAccent(savedAccent); }
+            }catch(e){console.warn(e)}
+        })();
+        // startBtn 跳转逻辑（不保存音色）
+        // (handled above)
+    </script>
+
+    <!-- 登录弹窗 -->
+    <div id="loginModal">
+        <div class="modal-content" style="position:relative">
+            <button class="close" onclick="closeLoginModal()">&times;</button>
+            <h3>用户登录</h3>
+            <p class="subtitle">请输入用户名和密码登录心语AI</p>
+            <input id="modalUsername" placeholder="用户名" />
+            <input id="modalPassword" placeholder="密码" type="password" />
+            <button onclick="doModalLogin()">登录</button>
+            <p id="loginError" class="error"></p>
+        </div>
+    </div>
+    
+    <!-- 提示弹窗 -->
+    <div id="noticeModal">
+        <div class="modal-content">
+            <h3>提示</h3>
+            <p id="noticeText"></p>
+            <div class="modal-buttons">
+                <button class="btn-secondary" onclick="closeNoticeModal()">取消</button>
+                <button class="btn-primary" onclick="openLoginModal()">去登录</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 登录弹窗函数
+        function openLoginModal(){
+            closeNoticeModal();
+            document.getElementById('loginModal').classList.add('show');
+            document.getElementById('modalUsername').focus();
+        }
+        
+        function closeLoginModal(){
+            document.getElementById('loginModal').classList.remove('show');
+            document.getElementById('modalUsername').value = '';
+            document.getElementById('modalPassword').value = '';
+            document.getElementById('loginError').textContent = '';
+        }
+        
+        async function doModalLogin(){
+            const u = document.getElementById('modalUsername').value.trim();
+            const p = document.getElementById('modalPassword').value || '';
+            const errEl = document.getElementById('loginError');
+            errEl.textContent = '';
+            
+            if(!u){  
+                errEl.textContent = '请输入用户名';
+                return;
+            }
+            
+            try{
+                const res = await fetch('/login', {
+                    method:'POST',
+                    headers:{'Content-Type':'application/json'},
+                    body:JSON.stringify({username:u, password:p})
+                });
+                const data = await res.json();
+                if(data && data.success){
+                    // 登录成功，检查是否有登录后动作（例如从首页打开 overlay）
+                    closeLoginModal();
+                    try{
+                        const action = localStorage.getItem('afterLoginAction');
+                        if(action === 'showOverlay'){
+                            localStorage.removeItem('afterLoginAction');
+                            // 显示 overlay（首页场景）
+                            showChatOverlay();
+                            return;
+                        }
+                    }catch(e){}
+                    // 如果没有特定动作，回到默认的 chat 页面
+                    window.location.href = '/chat?voice=on';
+                } else {
+                    errEl.textContent = data.error || '登录失败';
+                }
+            }catch(e){
+                errEl.textContent = '网络错误';
+            }
+        }
+        
+        // 提示弹窗函数
+        function showNoticeModal(text){
+            document.getElementById('noticeText').textContent = text;
+            document.getElementById('noticeModal').classList.add('show');
+        }
+        
+        function closeNoticeModal(){
+            document.getElementById('noticeModal').classList.remove('show');
+        }
+        
+        // 点击弹窗背景关闭
+        document.getElementById('loginModal').addEventListener('click', (e) => {
+            if(e.target.id === 'loginModal') closeLoginModal();
+        });
+        document.getElementById('noticeModal').addEventListener('click', (e) => {
+            if(e.target.id === 'noticeModal') closeNoticeModal();
+        });
+        
+        // 登录回车键支持
+        document.getElementById('modalPassword').addEventListener('keydown', (e) => {
+            if(e.key === 'Enter') doModalLogin();
+        });
+
+        // 顶部导航：偏移滚动 + 基于可见区块的自动高亮（IntersectionObserver）
+        (function(){
+            const header = document.querySelector('header.top');
+            const headerHeight = ()=> header ? header.offsetHeight : 0;
+
+            function scrollToTargetId(target){
+                if(target === 'top'){
+                    window.scrollTo({top:0, behavior:'smooth'});
+                    return;
+                }
+                const el = document.getElementById(target);
+                if(!el) return;
+                const top = el.getBoundingClientRect().top + window.pageYOffset - headerHeight();
+                window.scrollTo({top: Math.max(0, top), behavior:'smooth'});
+            }
+
+            const navLinks = Array.from(document.querySelectorAll('nav.links a[data-scroll]'));
+            const idToLink = new Map(navLinks.map(a=>[a.getAttribute('data-scroll'), a]));
+            const observeIds = navLinks.map(a=>a.getAttribute('data-scroll'));
+
+            function clearActive(){ navLinks.forEach(a=>a.classList.remove('active')); }
+            function setActiveById(id){ clearActive(); const link = idToLink.get(id); if(link) link.classList.add('active'); }
+
+            // 点击与悬停交互（点击也会滚动并立即高亮）
+            navLinks.forEach(a=>{
+                const id = a.getAttribute('data-scroll');
+                a.addEventListener('click', (e)=>{
+                    e.preventDefault();
+                    scrollToTargetId(id);
+                    setActiveById(id);
+                });
+                a.addEventListener('mouseenter', ()=>{ a.classList.add('hover-active'); });
+                a.addEventListener('mouseleave', ()=>{ a.classList.remove('hover-active'); });
+                a.addEventListener('touchstart', ()=>{ a.classList.add('hover-active'); }, {passive:true});
+            });
+
+            // IntersectionObserver：当区块进入可见区时高亮对应导航
+            let observer = null;
+            function createObserver(){
+                if(observer) observer.disconnect();
+                const options = {
+                    root: null,
+                    rootMargin: `-${headerHeight()}px 0px -40% 0px`,
+                    threshold: [0.25, 0.5, 0.75]
+                };
+                observer = new IntersectionObserver((entries)=>{
+                    entries.forEach(entry=>{
+                        const id = entry.target.id;
+                        if(entry.isIntersecting){
+                            setActiveById(id);
+                        }
+                    });
+                }, options);
+
+                observeIds.forEach(id=>{
+                    const el = document.getElementById(id);
+                    if(el) observer.observe(el);
+                });
+            }
+
+            // 只有当区块真正到达顶部时才切换高亮；如果滑到底部则高亮关于我们
+            const scrollThreshold = 6; // px 容差，用于判断是否贴顶
+            function handleScrollAtTop(){
+                // 如果滚动到了页面底部：高亮 about
+                if((window.innerHeight + window.pageYOffset) >= (document.body.scrollHeight - 2)){
+                    setActiveById('about');
+                    return;
+                }
+
+                for(const id of observeIds){
+                    const el = document.getElementById(id);
+                    if(!el) continue;
+                    const rectTop = el.getBoundingClientRect().top;
+                    const offsetTop = headerHeight();
+                    // 当元素的顶与 header 底对齐时，认为该区块到达顶部
+                    if(Math.abs(rectTop - offsetTop) <= scrollThreshold){
+                        setActiveById(id);
+                        return;
+                    }
+                }
+            }
+
+            window.addEventListener('scroll', handleScrollAtTop, {passive:true});
+            window.addEventListener('resize', handleScrollAtTop);
+            // 初始判断（页面加载时）
+            setTimeout(handleScrollAtTop, 50);
+        })();
+    </script>
+</body>
+</html>
+

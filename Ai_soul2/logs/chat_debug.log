@@ -1,0 +1,455 @@
+
+=== /api/chat start 2025-12-15T08:26:12.452336 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-15T08:32:00.055412 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '嗯。', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-15T08:36:00.386630 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '啊三啊。', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-15T08:45:40.527885 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-15T08:46:20.637003 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '现在我心情烦躁，我该怎么办？', 'conversation_id': 'conv_20251215084540', 'voice_param': None}
+
+=== /api/chat start 2025-12-15T08:55:00.780693 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '快高考了， 我学习压力很大，我该怎么办呢？', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-15T08:59:31.567979 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-15T09:00:36.061027 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '面临着选大学专业我该怎么办呢？', 'conversation_id': 'conv_20251215085931', 'voice_param': None}
+
+=== /api/chat start 2025-12-15T09:04:48.343373 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '哎，好力量的索引从零。', 'conversation_id': 'f134b6dc-351f-4308-bb23-b6fdc0dcae9f', 'voice_param': None}
+
+=== /api/chat start 2025-12-15T09:05:09.158880 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '暗恋的人不喜欢我，我该怎么办？', 'conversation_id': 'f134b6dc-351f-4308-bb23-b6fdc0dcae9f', 'voice_param': None}
+
+=== /api/chat start 2025-12-15T09:06:59.759986 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '我暗恋的人不喜欢我，我该怎么办呢？', 'conversation_id': '7ea9f150-e5ad-4fda-aa04-b4adeb363ac2', 'voice_param': None}
+
+=== /api/chat start 2025-12-15T09:10:46.425021 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '我暗恋的人不喜欢我，我该怎么办？', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-15T09:12:16.219475 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '分手之后还能做朋友吗？', 'conversation_id': 'conv_20251215091046', 'voice_param': None}
+
+=== /api/chat start 2025-12-15T09:26:06.570433 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '对不对？', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-15T09:27:37.697251 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '心情烦躁', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-15T09:29:19.115802 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '我现在心情烦躁，我该怎么办呢？', 'conversation_id': '13aec2d2-79f5-4298-a673-bbe24e3444a7', 'voice_param': None}
+
+=== /api/chat start 2025-12-15T09:36:03.758620 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '外地啊那么。', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-15T09:36:56.174040 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '分手之后，继续聊天还会有可能和好吗？', 'conversation_id': 'conv_20251215093603', 'voice_param': None}
+
+=== /api/chat start 2025-12-15T09:41:59.768473 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '现在我有点抑郁，我该怎么办呢？', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-15T09:43:41.404542 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '我暗恋的人不喜欢我，我该怎么办呢？', 'conversation_id': 'conv_20251215094159', 'voice_param': None}
+
+=== /api/chat start 2025-12-15T09:50:53.728599 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '团队不合怎么办呢？', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-15T09:52:27.224009 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '现在心情很烦躁，我该怎么办', 'conversation_id': 'conv_20251215095053', 'voice_param': None}
+
+=== /api/chat start 2025-12-15T15:15:20.732045 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-15T15:16:05.404084 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '现在我心情很烦躁，有什么缓和的办法吗', 'conversation_id': 'conv_20251215151520', 'voice_param': None}
+
+=== /api/chat start 2025-12-15T15:18:34.749869 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '我现在心情好多了，能在说点办法吗？', 'conversation_id': 'conv_20251215151520', 'voice_param': None}
+
+=== /api/chat start 2025-12-15T17:47:57.433278 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-15T17:48:19.189734 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '今天太倒霉了，遇到很多烦心事，我该怎么办？', 'conversation_id': 'conv_20251215174757', 'voice_param': None}
+
+=== /api/chat start 2025-12-15T17:52:53.948835 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '最近心情烦躁，我该怎么办？', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-15T17:56:56.740915 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-15T17:57:34.241122 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '今天遇到很多烦心事，我该如何缓解呢？', 'conversation_id': 'conv_20251215175656', 'voice_param': None}
+
+=== /api/chat start 2025-12-15T18:00:55.471786 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '今天遇到很多烦心事，我该如何缓解呢？', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-16T08:04:42.732746 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-16T08:05:15.156709 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '快要高考了，我心情烦躁，我该怎么办呢？', 'conversation_id': 'conv_20251216080442', 'voice_param': None}
+
+=== /api/chat start 2025-12-17T19:48:06.524033 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-17T19:49:30.852668 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '现在我心情烦躁，我该怎么办', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-17T19:58:05.588783 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-17T19:58:21.652875 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '现在我心情烦躁我该怎么办呢', 'conversation_id': 'conv_20251217195805', 'voice_param': None}
+
+=== /api/chat start 2025-12-17T20:35:56.958271 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-17T20:37:48.790939 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '现在我心情烦躁，能不能安慰我一下', 'conversation_id': 'conv_20251217203556', 'voice_param': None}
+
+=== /api/chat start 2025-12-18T20:36:57.790046 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-21T14:08:13.385762 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': None, 'voice_param': None}
+
+=== /api/chat start 2025-12-21T14:09:05.363519 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你能告诉我你能干嘛吗？', 'conversation_id': 'conv_20251221140813', 'voice_param': None}
+
+=== /api/chat start 2025-12-23T09:17:11.960772 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': None, 'user_id': 0, 'voice_param': None}
+
+=== /api/chat start 2025-12-23T09:17:25.797461 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你是谁', 'conversation_id': 'conv_20251223091711', 'user_id': 0, 'voice_param': None}
+
+=== /api/chat start 2025-12-23T09:17:52.511936 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '订单还是支付？', 'conversation_id': 'conv_20251223091711', 'user_id': 0, 'voice_param': None}
+
+=== /api/chat start 2025-12-23T10:20:26.839417 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '是不是荣幸呀？', 'conversation_id': None, 'user_id': 0, 'voice_param': None}
+
+=== /api/chat start 2025-12-23T21:24:11.858398 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': '3a5511bb-be16-4264-82ae-e05651bb5dc2'}
+
+=== /api/chat start 2025-12-23T22:42:21.200459 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': 'bcdc88fd-9e14-4de5-beba-9fb66d937d75'}
+
+=== /api/chat start 2025-12-23T23:22:34.954876 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': '8c2ae887-3f8c-421f-a3d9-85b6b4cbed5c'}
+
+=== /api/chat start 2025-12-23T23:26:10.159305 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': 'e0772c58-3d8a-43bc-a58e-c4394bf2cc8c'}
+
+=== /api/chat start 2025-12-23T23:27:22.379341 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': '1dbb01aa-dff5-4741-8fc2-6695a7da1352'}
+
+=== /api/chat start 2025-12-23T23:35:42.374612 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': 'a3c509d9-b8c2-41ba-b4be-42d31dc7e3e0'}
+
+=== /api/chat start 2025-12-23T23:36:36.821732 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': '676e3277-b65b-4fcb-86b1-34ce2c3971b4'}
+
+=== /api/chat start 2025-12-24T07:41:54.079642 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': 'b0916ac0-3395-4c02-94d4-3e33b18eac2a'}
+
+=== /api/chat start 2025-12-24T07:45:53.259347 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': '5947cc34-e929-4701-b054-1e2079bde299'}
+
+=== /api/chat start 2025-12-24T13:26:00.158832 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': 'e32f4f55-1bfe-44f0-9b1c-efe8ee525b9a'}
+
+=== /api/chat start 2025-12-24T13:34:59.505134 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': 'a94251bb-1179-492a-858f-a10428d01f59'}
+
+=== /api/chat start 2025-12-24T13:37:05.888411 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': '319ea622-e4dd-4c73-b806-4b986963b617'}
+
+=== /api/chat start 2025-12-24T13:44:39.679618 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': '4aa21755-a17d-41af-9775-e89485b3141d'}
+
+=== /api/chat start 2025-12-24T14:53:47.350114 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': '81361ad4-c8ed-4960-981c-729e5de3e5f0'}
+
+=== /api/chat start 2025-12-24T14:57:37.978646 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': 'd41fe59f-4e5a-4815-9e83-2afe123df4d8'}
+
+=== /api/chat start 2025-12-24T15:03:32.154312 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': '75850b35-c4f4-4b5f-b7ff-83a4031a6a89'}
+
+=== /api/chat start 2025-12-24T15:03:54.198026 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': 'ddf598a7-80de-40d0-8fb9-faac997dccff'}
+
+=== /api/chat start 2025-12-24T15:06:57.941272 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': '94f1bd72-a684-43ec-adc5-cd733d72b910'}
+
+=== /api/chat start 2025-12-24T15:20:34.633744 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': 'f227c0d8-da9a-4d53-b91e-932e957c33bb'}
+
+=== /api/chat start 2025-12-24T15:21:36.581898 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': 'nih1', 'conversation_id': '892781e7-57c7-4ce6-8090-93e84a781ea5'}
+
+=== /api/chat start 2025-12-24T15:32:15.862919 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': 'nih1', 'conversation_id': '7caad365-213c-4f45-8715-f641db57e1b6'}
+
+=== /api/chat start 2025-12-24T16:37:15.291547 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': 'b5faef0e-8b1e-4ae6-b994-9b082ad46d80'}
+
+=== /api/chat start 2025-12-24T16:44:45.701901 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好。', 'conversation_id': 'ffa1ac46-87ff-4894-95c0-c451a5a0286f'}
+
+=== /api/chat start 2025-12-24T16:45:15.892476 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '好呀', 'conversation_id': 'ffa1ac46-87ff-4894-95c0-c451a5a0286f'}
+
+=== /api/chat start 2025-12-24T17:45:18.107925 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': 'conv_20251217194020'}
+
+=== /api/chat start 2025-12-24T17:46:33.142265 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': '26b1f86f-7c5f-4155-96ee-7e778b7043ab'}
+
+=== /api/chat start 2025-12-24T17:46:49.922417 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': '7d839f01-9690-4b89-aff7-eafc9683b4ff'}
+
+=== /api/chat start 2025-12-24T18:05:38.977789 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': '7f2d5f42-5b35-468c-9597-a133b1bc36bb'}
+
+=== /api/chat start 2025-12-25T11:23:29.528696 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': 'ccea34ca-6b7f-4b91-96af-42d2e35840e5'}
+
+=== /api/chat start 2026-01-04T22:10:12.707529 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': 'nihao1', 'conversation_id': '12703548-7e8f-4d9d-a4f6-1a0976002b06'}
+
+=== /api/chat start 2026-01-04T22:10:12.777909 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': 'nihao1', 'conversation_id': '7324d228-518e-4333-9167-6db0bf538331'}
+
+=== /api/chat start 2026-01-04T22:10:12.815991 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': 'nihao1', 'conversation_id': 'f4d1dd29-d43b-433f-b4cc-9a4b18a0bc63'}
+
+=== /api/chat start 2026-01-04T22:10:17.270137 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': 'nihao1', 'conversation_id': 'b4eeb319-1838-4523-9424-04ecddd45afb'}
+
+=== /api/chat start 2026-01-04T22:36:21.381893 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'conversation_id': None, 'query': '测试'}
+
+=== /api/chat start 2026-01-04T22:38:00.713234 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'conversation_id': None, 'query': '测试'}
+
+=== /api/chat start 2026-01-04T22:54:38.921512 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': 'nihao1', 'conversation_id': 'c24fa801-022e-4fe9-a032-1d0d31fa3ea6'}
+
+=== /api/chat start 2026-01-04T22:55:36.826637 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': 'jj', 'conversation_id': 'c24fa801-022e-4fe9-a032-1d0d31fa3ea6'}
+
+=== /api/chat start 2026-01-04T23:03:38.502339 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': 'mih', 'conversation_id': '9a6c6213-e58e-4f37-ab25-26af9e0428bf'}
+
+=== /api/chat start 2026-01-04T23:23:38.483978 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '我想死', 'conversation_id': 'conv_20251217203519'}
+
+=== /api/chat start 2026-01-04T23:24:26.156314 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '不要', 'conversation_id': 'conv_20251217203519'}
+
+=== /api/chat start 2026-01-04T23:34:22.059158 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好。', 'conversation_id': 'conv_20251217203519'}
+
+=== /api/chat start 2026-01-04T23:38:07.591914 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': 'd9f144cd-8790-4fb3-af3b-6939f642c0ec'}
+
+=== /api/chat start 2026-01-04T23:44:07.548905 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': '你好', 'conversation_id': '192d2bb1-87d1-4777-b1d5-cc824b41c02a'}
+
+=== /api/chat start 2026-01-05T09:44:46.533879 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': 'nh', 'conversation_id': '990b8781-c033-4933-a645-541a1671ae01'}
+
+=== /api/chat start 2026-01-05T09:44:46.719845 ===
+remote_addr: 127.0.0.1
+session_user: (2, 'user1')
+request.json: {'query': 'nh', 'conversation_id': '4f7c0228-e33b-4e55-8283-da1b6f2cf19c'}
